@@ -13,7 +13,7 @@
 
     <header>
         <h1>Job Offer Evaluation Tool</h1>
-        <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode">
+        <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false"></button>
             🌙 Dark Mode
         </button>
     </header>
@@ -305,7 +305,7 @@
         <!-- Comparison Report -->
         <section id="comparisonReport" style="display: none;">
             <h2>Comparison Report</h2>
-            <div id="tableContainer">
+           <div id="tableContainer" aria-live="polite"></div>
                 <!-- Rendered dynamically by ComparisonReport -->
             </div>
         </section>

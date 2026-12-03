@@ -1085,6 +1085,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (comparisonContainer) {
         comparisonContainer.setAttribute("aria-live", "polite");
     }
+    const tableContainer =
+    document.getElementById("tableContainer");
+
+if (tableContainer) {
+    tableContainer.setAttribute("aria-live", "polite");
+}
 
     if (checkboxGroup) {
         checkboxGroup.setAttribute("aria-live", "polite");
@@ -1146,7 +1152,15 @@ savedDynamicOffers.forEach(offer => {
 
             if (!card) return;
 
-            card.remove();
+         const nextCard =
+    card.nextElementSibling || card.previousElementSibling;
+
+card.remove();
+
+const focusTarget =
+    nextCard?.querySelector(".removeOfferBtn") || addButton;
+
+focusTarget?.focus();
 
             // Do not renumber other cards.
             // Their IDs must remain stable.
@@ -1277,8 +1291,15 @@ savedDynamicOffers.forEach(offer => {
             );
 
             if (confirmed) {
-                deleteSavedOffer(offerId);
-            }
+    deleteSavedOffer(offerId);
+
+    const nextDeleteButton =
+        document.querySelector(".delete-offer-btn");
+
+    (nextDeleteButton || addButton)?.focus();
+} else {
+    deleteButton.focus();
+}
         }
     });
 
