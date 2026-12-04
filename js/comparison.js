@@ -1,11 +1,6 @@
-/* =====================================================
-   JOB OFFER EVALUATION TOOL
-   Rewritten JavaScript
-   ===================================================== */
+// Job Offer Evaluation Tool client logic
 
-/* -----------------------------
-   SAVED OFFERS
------------------------------ */
+// Saved Offers Storage
 
 function getSavedOffers() {
     try {
@@ -29,6 +24,8 @@ function setSavedOffers(offers) {
         return false;
     }
 }
+
+// Formatting & Input Normalization Helpers
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => {
@@ -68,13 +65,39 @@ function formatPtoDays(days) {
 
 function formatTextFallback(value) {
     return value && String(value).trim()
-        ? String(value)
+        ? String(value).trim()
         : "Not provided";
 }
 
-/* -----------------------------
-   GET OFFER INFORMATION
------------------------------ */
+function formatHealthBenefits(rating) {
+    if (rating === "" || rating === null || rating === undefined) {
+        return "Not provided";
+    }
+
+    const trimmed = String(rating).trim();
+
+    if (!trimmed || trimmed === "N/A") {
+        return "Not provided";
+    }
+
+    return `${trimmed} / 10`;
+}
+
+function normalizeNumberInputValue(value) {
+    if (value === null || value === undefined) {
+        return "";
+    }
+
+    const trimmed = String(value).trim();
+
+    if (!trimmed || trimmed.toUpperCase() === "N/A") {
+        return "";
+    }
+
+    return trimmed;
+}
+
+// Offer Extraction & Aggregation
 
 function getOfferFromCard(card) {
     const isFixedOffer =
@@ -89,7 +112,6 @@ function getOfferFromCard(card) {
     };
 
     const offerId = card.dataset.offerId || card.id;
-
     const number = card.id === "offer1" ? "1" : "2";
 
     const relocationField = isFixedOffer
@@ -114,9 +136,11 @@ function getOfferFromCard(card) {
             `salary${number}`,
             ".input-salary"
         ),
-        netPay: getValue(
-            `netPayAfterRelocation${number}`,
-            ".input-netpay"
+        netPay: normalizeNumberInputValue(
+            getValue(
+                `netPayAfterRelocation${number}`,
+                ".input-netpay"
+            )
         ),
         workMode: getValue(
             `workMode${number}`,
@@ -154,14 +178,7 @@ function getCurrentFormOffers() {
         .filter(offer => offer.companyName.trim() !== "");
 }
 
-/*
-   Saved offers are included even when their form cards
-   have been removed from the page.
-
-   Current form values replace saved values when the
-   same offer is being edited.
-*/
-
+// Include saved offers even when removed from the form, while active form values override matching IDs
 function gatherAllCurrentOffers() {
     const offersById = new Map();
 
@@ -176,9 +193,7 @@ function gatherAllCurrentOffers() {
     return Array.from(offersById.values());
 }
 
-/* -----------------------------
-   FORM VALIDATION
------------------------------ */
+// Form Validation
 
 function validateRequiredField(field) {
     const errorMessage =
@@ -258,9 +273,7 @@ function validateFilledOffers() {
     return isValid;
 }
 
-/* -----------------------------
-   LOAD SAVED FIXED OFFERS
------------------------------ */
+// Populating & Restoring Offer Cards
 
 function fillOfferCard(card, offer) {
     const isFixed = card.id === "offer1" || card.id === "offer2";
@@ -269,11 +282,11 @@ function fillOfferCard(card, offer) {
     const fields = [
         [`companyName${number}`, ".input-company", offer.companyName],
         [`jobTitle${number}`, ".input-title", offer.jobTitle],
-        [`salary${number}`, ".input-salary", offer.salary],
-        [`netPayAfterRelocation${number}`, ".input-netpay", offer.netPay],
+        [`salary${number}`, ".input-salary", normalizeNumberInputValue(offer.salary)],
+        [`netPayAfterRelocation${number}`, ".input-netpay", normalizeNumberInputValue(offer.netPay)],
         [`workMode${number}`, ".input-workmode", offer.workMode],
-        [`vacationDays${number}`, ".input-vacation", offer.vacationDays],
-        [`healthBenefits${number}`, ".input-benefits", offer.healthBenefits],
+        [`vacationDays${number}`, ".input-vacation", normalizeNumberInputValue(offer.vacationDays)],
+        [`healthBenefits${number}`, ".input-benefits", normalizeNumberInputValue(offer.healthBenefits)],
         [`retirementPlan${number}`, ".input-retirement", offer.retirementPlan],
         [`employerMatch${number}`, ".input-match", offer.employerMatch]
     ];
@@ -318,9 +331,8 @@ function loadSavedFixedOffers() {
         }
     });
 }
-/* -----------------------------
-   DYNAMIC OFFER CARDS
------------------------------ */
+
+// Dynamic Offer Cards & Heading Index Sync
 
 let dynamicOfferCount = 0;
 
@@ -356,6 +368,21 @@ function getNextDynamicOfferId() {
     return `dynamicOffer${dynamicOfferCount}`;
 }
 
+// Compute display headings from current card count/position so IDs remain stable
+function renumberOfferCards() {
+    const cards = document.querySelectorAll(
+        ".offersContainer .offerCard"
+    );
+
+    cards.forEach((card, index) => {
+        const titleEl = card.querySelector(".offerTitle, .cardHeader h3");
+
+        if (titleEl) {
+            titleEl.textContent = `Job Offer ${index + 1}`;
+        }
+    });
+}
+
 function createDynamicOfferCard(offer = null) {
     const template = document.getElementById("offerTemplate");
     const container = document.querySelector(".offersContainer");
@@ -371,14 +398,6 @@ function createDynamicOfferCard(offer = null) {
     card.id = offerId;
     card.dataset.offerId = offerId;
 
-    const offerNumber = Number(
-        offerId.replace("dynamicOffer", "")
-    ) + 2;
-
-    card.querySelector(".offerTitle").textContent =
-        `Job Offer ${offerNumber}`;
-
-    // Give every field a unique ID and matching label.
     const fields = [
         [".input-company", ".label-company", "company"],
         [".input-title", ".label-title", "title"],
@@ -400,20 +419,19 @@ function createDynamicOfferCard(offer = null) {
         input.id = fieldId;
         label.htmlFor = fieldId;
     });
-    // Give Retirement Plan and Employer Match unique label IDs too.
-[".input-retirement", ".input-match"].forEach((selector, index) => {
-    const input = card.querySelector(selector);
-    const label = input.previousElementSibling;
 
-    if (input && label && label.tagName === "LABEL") {
-        const fieldId = `${offerId}-${index === 0 ? "retirement" : "match"}`;
+    [".input-retirement", ".input-match"].forEach((selector, index) => {
+        const input = card.querySelector(selector);
+        const label = input ? input.previousElementSibling : null;
 
-        input.id = fieldId;
-        label.htmlFor = fieldId;
-    }
-});
+        if (input && label && label.tagName === "LABEL") {
+            const fieldId = `${offerId}-${index === 0 ? "retirement" : "match"}`;
 
-    // Give radio buttons unique names and IDs.
+            input.id = fieldId;
+            label.htmlFor = fieldId;
+        }
+    });
+
     const radioYes = card.querySelector(".radio-yes");
     const radioNo = card.querySelector(".radio-no");
 
@@ -427,6 +445,7 @@ function createDynamicOfferCard(offer = null) {
     card.querySelector(".label-radio-no").htmlFor = radioNo.id;
 
     container.appendChild(card);
+    renumberOfferCards();
 
     if (offer) {
         fillOfferCard(card, offer);
@@ -435,9 +454,7 @@ function createDynamicOfferCard(offer = null) {
     return card;
 }
 
-/* -----------------------------
-   SAVED OFFER CARDS
------------------------------ */
+// Saved Offers List, Edit, Delete & Save Actions
 
 function renderSavedOffers() {
     const section = document.getElementById("savedOffersSection");
@@ -465,7 +482,7 @@ function renderSavedOffers() {
             <div class="saved-card-header">
                 <h3>${escapeHTML(offer.companyName || "Unknown Company")}</h3>
                 <span class="saved-score-tag">
-                    ${escapeHTML(offer.jobTitle || "N/A")}
+                    ${escapeHTML(formatTextFallback(offer.jobTitle))}
                 </span>
             </div>
 
@@ -480,7 +497,7 @@ function renderSavedOffers() {
                 <div class="saved-metric-row">
                     <span class="saved-metric-label">Work Mode:</span>
                     <span class="saved-metric-value">
-                        ${escapeHTML(offer.workMode || "N/A")}
+                        ${escapeHTML(formatTextFallback(offer.workMode))}
                     </span>
                 </div>
 
@@ -513,10 +530,6 @@ function renderSavedOffers() {
     });
 }
 
-/* -----------------------------
-   EDIT SAVED OFFERS
------------------------------ */
-
 function editSavedOffer(offerId) {
     const offer = getSavedOffers().find(
         item => item.id === offerId
@@ -526,13 +539,8 @@ function editSavedOffer(offerId) {
 
     let card = document.getElementById(offerId);
 
-    // If the dynamic card was removed, recreate it.
     if (!card && offerId.startsWith("dynamicOffer")) {
         card = createDynamicOfferCard(offer);
-    }
-
-    if (!card) {
-        card = document.getElementById(offerId);
     }
 
     if (!card) return;
@@ -554,10 +562,6 @@ function editSavedOffer(offerId) {
     refreshOfferCheckboxes();
 }
 
-/* -----------------------------
-   DELETE SAVED OFFERS
------------------------------ */
-
 function deleteSavedOffer(offerId) {
     const updatedOffers = getSavedOffers().filter(
         offer => offer.id !== offerId
@@ -567,7 +571,6 @@ function deleteSavedOffer(offerId) {
         return;
     }
 
-    // Clear the matching form card, if it exists.
     const card = document.getElementById(offerId);
 
     if (card) {
@@ -588,6 +591,7 @@ function deleteSavedOffer(offerId) {
             });
         } else {
             card.remove();
+            renumberOfferCards();
         }
     }
 
@@ -601,23 +605,23 @@ function deleteSavedOffer(offerId) {
     }
 }
 
-/* -----------------------------
-   SAVE CURRENT OFFERS
------------------------------ */
-
 function saveCurrentOffers() {
     const status = document.getElementById("saveStatus");
 
     if (!validateFilledOffers()) {
-        status.textContent =
-            "Please enter an offer and fix the highlighted fields.";
+        if (status) {
+            status.textContent =
+                "Please enter an offer and fix the highlighted fields.";
+        }
         return;
     }
 
     const currentOffers = getCurrentFormOffers();
 
     if (currentOffers.length === 0) {
-        status.textContent = "Please enter at least one job offer.";
+        if (status) {
+            status.textContent = "Please enter at least one job offer.";
+        }
         return;
     }
 
@@ -634,18 +638,21 @@ function saveCurrentOffers() {
     const updatedOffers = Array.from(offersById.values());
 
     if (!setSavedOffers(updatedOffers)) {
-        status.textContent = "Your offers could not be saved.";
+        if (status) {
+            status.textContent = "Your offers could not be saved.";
+        }
         return;
     }
 
-    status.textContent = "Offers saved successfully!";
+    if (status) {
+        status.textContent = "Offers saved successfully!";
+    }
 
     renderSavedOffers();
     refreshOfferCheckboxes();
 }
-/* -----------------------------
-   COMPARISON CHECKBOXES
------------------------------ */
+
+// Side-by-Side Comparison Matrix
 
 function initComparisonTool() {
     refreshOfferCheckboxes();
@@ -672,7 +679,7 @@ function refreshOfferCheckboxes() {
         checkboxGroup.innerHTML =
             "<p>No offers available. Add or save an offer first.</p>";
 
-        renderSideBySideComparison([], []);
+        renderSideBySideComparison([]);
         return;
     }
 
@@ -689,7 +696,7 @@ function refreshOfferCheckboxes() {
 
         const description = document.createElement("span");
         description.textContent =
-            `${offer.companyName} (${offer.jobTitle || "No job title"})`;
+            `${offer.companyName} (${formatTextFallback(offer.jobTitle)})`;
 
         checkbox.addEventListener("change", handleSelectionChange);
 
@@ -715,10 +722,6 @@ function handleSelectionChange() {
 
     renderSideBySideComparison(selectedOffers);
 }
-
-/* -----------------------------
-   SIDE-BY-SIDE COMPARISON
------------------------------ */
 
 function renderSideBySideComparison(selectedOffers) {
     const container = document.getElementById("comparisonContainer");
@@ -751,16 +754,16 @@ function renderSideBySideComparison(selectedOffers) {
 
         return `
             <div class="comparison-column">
-                <h3>${escapeHTML(offer.companyName)}</h3>
+                <h3>${escapeHTML(formatTextFallback(offer.companyName))}</h3>
 
                 <div class="comp-metric-row">
                     <span class="comp-metric-label">Job Title:</span>
-                    <span>${escapeHTML(offer.jobTitle)}</span>
+                    <span>${escapeHTML(formatTextFallback(offer.jobTitle))}</span>
                 </div>
 
                 <div class="comp-metric-row">
                     <span class="comp-metric-label">Work Mode:</span>
-                    <span>${escapeHTML(offer.workMode)}</span>
+                    <span>${escapeHTML(formatTextFallback(offer.workMode))}</span>
                 </div>
 
                 <div class="comp-metric-row">
@@ -788,10 +791,7 @@ function renderSideBySideComparison(selectedOffers) {
 
                 <div class="comp-metric-row">
                     <span class="comp-metric-label">Health Benefits:</span>
-                    <span>
-                        ${escapeHTML(offer.healthBenefits || "Not provided")}
-                        / 10
-                    </span>
+                    <span>${escapeHTML(formatHealthBenefits(offer.healthBenefits))}</span>
                 </div>
 
                 <div class="comp-metric-row">
@@ -808,39 +808,39 @@ function renderSideBySideComparison(selectedOffers) {
     }).join("");
 }
 
-/* -----------------------------
-   EVALUATE OFFERS
------------------------------ */
+// Weighted Scoring & Evaluation Report
 
-function runOfferEvaluation() {
+function runOfferEvaluation({ shouldScroll = false } = {}) {
     const offers = gatherAllCurrentOffers();
-
     const status = document.getElementById("saveStatus");
 
     if (offers.length === 0) {
-        status.textContent = "Please enter or save an offer first.";
+        if (status) {
+            status.textContent = "Please enter or save an offer first.";
+        }
         return;
     }
 
     const weights = {
-        salary: Number(document.getElementById("salaryWeight").value),
-        workMode: Number(document.getElementById("workModeWeight").value),
-        benefits: Number(document.getElementById("benefitsWeight").value),
-        vacation: Number(document.getElementById("vacationWeight").value)
+        salary: Number(document.getElementById("salaryWeight")?.value) || 0,
+        workMode: Number(document.getElementById("workModeWeight")?.value) || 0,
+        benefits: Number(document.getElementById("benefitsWeight")?.value) || 0,
+        vacation: Number(document.getElementById("vacationWeight")?.value) || 0
     };
 
     const evaluatedOffers = offers.map(offer => {
-        const salary = Number(offer.salary) || 0;
-        const vacation = Number(offer.vacationDays) || 0;
-        const health = Number(offer.healthBenefits) || 5;
+        const rawSalary = Number(offer.salary);
+        const salary = Number.isFinite(rawSalary) && rawSalary > 0 ? rawSalary : 0;
 
-        // Salary score: maximum target is $150,000.
+        const rawVacation = Number(offer.vacationDays);
+        const vacation = Number.isFinite(rawVacation) && rawVacation >= 0 ? rawVacation : 0;
+
+        const rawHealth = Number(offer.healthBenefits);
+        const health = Number.isFinite(rawHealth) && rawHealth > 0 ? rawHealth : 5;
+
         const salaryScore = Math.min((salary / 150000) * 10, 10);
-
-        // Vacation score: maximum target is 25 days.
         const vacationScore = Math.min((vacation / 25) * 10, 10);
 
-        // Work mode score.
         let workModeScore = 5;
 
         if (offer.workMode === "Remote") {
@@ -851,7 +851,6 @@ function runOfferEvaluation() {
             workModeScore = 4;
         }
 
-        // Benefits score.
         const match = String(offer.employerMatch || "")
             .match(/(\d+(\.\d+)?)/);
 
@@ -863,7 +862,6 @@ function runOfferEvaluation() {
 
         const benefitsScore = (health + retirementScore) / 2;
 
-        // Calculate weighted score.
         const totalWeight =
             weights.salary +
             weights.workMode +
@@ -882,18 +880,14 @@ function runOfferEvaluation() {
 
         return {
             ...offer,
-            calculatedScore: score
+            calculatedScore: Number.isFinite(score) ? score : 0
         };
     });
 
-    renderEvaluationReport(evaluatedOffers);
+    renderEvaluationReport(evaluatedOffers, shouldScroll);
 }
 
-/* -----------------------------
-   EVALUATION REPORT
------------------------------ */
-
-function renderEvaluationReport(offers) {
+function renderEvaluationReport(offers, shouldScroll = false) {
     const report = document.getElementById("comparisonReport");
     const table = document.getElementById("tableContainer");
 
@@ -912,21 +906,21 @@ function renderEvaluationReport(offers) {
 
         <div class="report-grid">
             ${offers.map(offer => {
-                const isWinner =
-                    offer.calculatedScore === highestScore;
+        const isWinner =
+            offer.calculatedScore === highestScore;
 
-                return `
+        return `
                     <div class="report-card ${isWinner ? "winning-card" : ""}"
                          ${isWinner ? 'aria-label="Top ranking job offer"' : ""}>
 
                         <div class="card-badge-wrapper">
                             ${isWinner
-                                ? '<span class="winner-badge">⭐ Top Recommendation ⭐</span>'
-                                : ""}
+                ? '<span class="winner-badge">⭐ Top Recommendation ⭐</span>'
+                : ""}
                         </div>
 
                         <div class="report-score-header">
-                            <span>${escapeHTML(offer.companyName)}</span>
+                            <span>${escapeHTML(formatTextFallback(offer.companyName))}</span>
                             <span class="score-badge">
                                 ${offer.calculatedScore} / 10
                             </span>
@@ -934,12 +928,12 @@ function renderEvaluationReport(offers) {
 
                         <div class="report-metric-row">
                             <span class="report-metric-label">Job Title:</span>
-                            <span>${escapeHTML(offer.jobTitle)}</span>
+                            <span>${escapeHTML(formatTextFallback(offer.jobTitle))}</span>
                         </div>
 
                         <div class="report-metric-row">
                             <span class="report-metric-label">Work Mode:</span>
-                            <span>${escapeHTML(offer.workMode)}</span>
+                            <span>${escapeHTML(formatTextFallback(offer.workMode))}</span>
                         </div>
 
                         <div class="report-metric-row">
@@ -964,7 +958,7 @@ function renderEvaluationReport(offers) {
 
                         <div class="report-metric-row">
                             <span class="report-metric-label">Health Benefits:</span>
-                            <span>${escapeHTML(offer.healthBenefits || "Not provided")} / 10</span>
+                            <span>${escapeHTML(formatHealthBenefits(offer.healthBenefits))}</span>
                         </div>
 
                         <div class="report-metric-row">
@@ -978,18 +972,20 @@ function renderEvaluationReport(offers) {
                         </div>
                     </div>
                 `;
-            }).join("")}
+    }).join("")}
         </div>
     `;
 
-    report.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    // Scroll only on explicit Evaluate clicks so slider changes do not jump the viewport
+    if (shouldScroll) {
+        report.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
-/* -----------------------------
-   DARK MODE
------------------------------ */
+
+// Theme & Weight Slider Controls
 
 function initThemeToggle() {
     const button = document.getElementById("themeToggleBtn");
@@ -1035,10 +1031,6 @@ function initThemeToggle() {
     });
 }
 
-/* -----------------------------
-   WEIGHT SLIDERS
------------------------------ */
-
 function initWeightSliders() {
     const sliderIds = [
         "salaryWeight",
@@ -1063,9 +1055,7 @@ function initWeightSliders() {
     });
 }
 
-/* -----------------------------
-   PAGE INITIALIZATION
------------------------------ */
+// Initialization & Event Listeners
 
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("evaluationForm");
@@ -1075,7 +1065,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const offersContainer = document.querySelector(".offersContainer");
     const saveStatus = document.getElementById("saveStatus");
 
-    // Add live announcements for changing comparison content.
     const comparisonContainer =
         document.getElementById("comparisonContainer");
 
@@ -1090,31 +1079,27 @@ document.addEventListener("DOMContentLoaded", () => {
         checkboxGroup.setAttribute("aria-live", "polite");
     }
 
-    // Disable browser popups. We use our own inline messages.
     if (form) {
         form.noValidate = true;
     }
 
-    // Initialize page features.
     initWeightSliders();
     initThemeToggle();
     loadSavedFixedOffers();
-    // Restore saved dynamic offers after page refresh
-const savedDynamicOffers = getSavedOffers().filter(offer =>
-    /^dynamicOffer\d+$/.test(offer.id)
-);
 
-savedDynamicOffers.forEach(offer => {
-    if (!document.getElementById(offer.id)) {
-        createDynamicOfferCard(offer);
-    }
-});
+    const savedDynamicOffers = getSavedOffers().filter(offer =>
+        /^dynamicOffer\d+$/.test(offer.id)
+    );
+
+    savedDynamicOffers.forEach(offer => {
+        if (!document.getElementById(offer.id)) {
+            createDynamicOfferCard(offer);
+        }
+    });
+
+    renumberOfferCards();
     renderSavedOffers();
     initComparisonTool();
-
-    /* -----------------------------
-       ADD OFFER BUTTON
-    ----------------------------- */
 
     if (addButton) {
         addButton.addEventListener("click", () => {
@@ -1131,10 +1116,6 @@ savedDynamicOffers.forEach(offer => {
         });
     }
 
-    /* -----------------------------
-       REMOVE OFFER BUTTON
-    ----------------------------- */
-
     if (offersContainer) {
         offersContainer.addEventListener("click", event => {
             const removeButton =
@@ -1147,10 +1128,7 @@ savedDynamicOffers.forEach(offer => {
             if (!card) return;
 
             card.remove();
-
-            // Do not renumber other cards.
-            // Their IDs must remain stable.
-
+            renumberOfferCards();
             refreshOfferCheckboxes();
 
             if (saveStatus) {
@@ -1160,17 +1138,11 @@ savedDynamicOffers.forEach(offer => {
         });
     }
 
-    /* -----------------------------
-       SAVE OFFERS BUTTON
-    ----------------------------- */
-
     if (saveButton) {
-        saveButton.addEventListener("click", saveCurrentOffers);
+        saveButton.addEventListener("click", () => {
+            saveCurrentOffers();
+        });
     }
-
-    /* -----------------------------
-       EVALUATE OFFERS BUTTON
-    ----------------------------- */
 
     if (evaluateButton) {
         evaluateButton.addEventListener("click", event => {
@@ -1178,7 +1150,6 @@ savedDynamicOffers.forEach(offer => {
 
             const currentOffers = getCurrentFormOffers();
 
-            // Validate cards that the user has started filling in.
             if (
                 currentOffers.length > 0 &&
                 !validateFilledOffers()
@@ -1191,13 +1162,9 @@ savedDynamicOffers.forEach(offer => {
                 return;
             }
 
-            runOfferEvaluation();
+            runOfferEvaluation({ shouldScroll: true });
         });
     }
-
-    /* -----------------------------
-       FORM SUBMISSION
-    ----------------------------- */
 
     if (form) {
         form.addEventListener("submit", event => {
@@ -1217,12 +1184,8 @@ savedDynamicOffers.forEach(offer => {
                 return;
             }
 
-            runOfferEvaluation();
+            runOfferEvaluation({ shouldScroll: true });
         });
-
-        /* -----------------------------
-           LIVE FIELD VALIDATION
-        ----------------------------- */
 
         form.addEventListener("input", event => {
             const field = event.target;
@@ -1253,10 +1216,6 @@ savedDynamicOffers.forEach(offer => {
         });
     }
 
-    /* -----------------------------
-       EDIT AND DELETE SAVED OFFERS
-    ----------------------------- */
-
     document.addEventListener("click", event => {
         const editButton =
             event.target.closest(".edit-offer-btn");
@@ -1282,7 +1241,6 @@ savedDynamicOffers.forEach(offer => {
         }
     });
 
-    // Show the saved offers and comparison options.
     renderSavedOffers();
     refreshOfferCheckboxes();
 });
