@@ -290,12 +290,12 @@
 
             <div class="comparison-toolbar">
                 <p>Select saved offers to compare (minimum 2):</p>
-                <div id="offerSelectionCheckboxes" class="checkbox-group">
+               <div id="offerSelectionCheckboxes" class="checkbox-group" aria-live="polite"></div>
                     <!-- Dynamically populated by ComparisonReport -->
                 </div>
             </div>
 
-            <div id="comparisonContainer" class="comparison-container">
+         <div id="comparisonContainer" class="comparison-container" aria-live="polite"></div>
                 <div id="comparisonFallback" class="comparison-fallback-card">
                     <p>No offers selected for comparison. Please select at least two offers.</p>
                 </div>

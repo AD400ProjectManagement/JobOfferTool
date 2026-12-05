@@ -1076,26 +1076,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveStatus = document.getElementById("saveStatus");
 
     // Add live announcements for changing comparison content.
-    const comparisonContainer =
-        document.getElementById("comparisonContainer");
-
-    const checkboxGroup =
-        document.getElementById("offerSelectionCheckboxes");
-
-    if (comparisonContainer) {
-        comparisonContainer.setAttribute("aria-live", "polite");
-    }
-    const tableContainer =
-    document.getElementById("tableContainer");
-
-if (tableContainer) {
-    tableContainer.setAttribute("aria-live", "polite");
-}
-
-    if (checkboxGroup) {
-        checkboxGroup.setAttribute("aria-live", "polite");
-    }
-
+  
     // Disable browser popups. We use our own inline messages.
     if (form) {
         form.noValidate = true;
