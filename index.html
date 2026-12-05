@@ -11,14 +11,24 @@
 <body>
 
     <header>
-        <h1>Job Offer Evaluation Tool</h1>
-        <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode">
+        <!-- Full logo (icon + wordmark) is an SVG loaded by CSS.
+             The visually hidden text keeps the page title for screen readers. -->
+        <h1 class="brand-logo">
+            <span class="visually-hidden">Job Offer Evaluation Tool</span>
+        </h1>
+        <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false">
             🌙 Dark Mode
         </button>
     </header>
 
     <main>
         <form id="evaluationForm">
+
+            <!-- Offers section intro -->
+            <div class="section-intro">
+                <h2>Your Job Offers</h2>
+                <p class="section-helper">Enter each offer's pay, time off, and benefits. Pick <strong>Yes</strong> under Relocation Required? to add your take-home pay after moving costs.</p>
+            </div>
 
             <!-- Stacked horizontal offer rows -->
             <div class="offersContainer">
@@ -38,25 +48,17 @@
                         </button>
                     </div>
 
-                    <div class="offer-row-grid">
+                    <div class="offer-row-grid card-grid-row">
                         <div class="field-cell">
                             <label for="companyName1">Company</label>
-                            <input type="text" id="companyName1" placeholder="e.g. Amazon" required>
+                            <input type="text" id="companyName1" placeholder="e.g. Microsoft" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
                         <div class="field-cell">
                             <label for="jobTitle1">Job Title</label>
-                            <input type="text" id="jobTitle1" placeholder="e.g. Software Engineer" required>
+                            <input type="text" id="jobTitle1" placeholder="e.g. Software Engineer II" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
-                        <div class="field-cell">
-                            <label for="salary1">Annual Salary ($)</label>
-                            <input type="number" id="salary1" min="1" placeholder="e.g. 95000" required>
-                            <span class="field-error" aria-live="polite"></span>
-                        </div>
-
                         <div class="field-cell">
                             <label for="workMode1">Work Mode</label>
                             <select id="workMode1" required>
@@ -67,42 +69,49 @@
                             </select>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
+                        <div class="field-cell relocation-cell">
+                            <span class="field-label label-relocation" id="relocation1-label">Relocation Required?</span>
+                            <div class="radio-options" role="radiogroup" aria-labelledby="relocation1-label">
+                                <label class="radio-pill">
+                                    <input type="radio" class="input-relocation" name="relocation1" value="No" checked>
+                                    <span>No</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" class="input-relocation" name="relocation1" value="Yes">
+                                    <span>Yes</span>
+                                </label>
+                            </div>
+                            <span class="field-error" aria-hidden="true"></span>
+                        </div>
                         <div class="field-cell">
                             <label for="vacationDays1">Paid Time Off (Days)</label>
                             <input type="number" id="vacationDays1" min="0" placeholder="e.g. 15" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
                         <div class="field-cell">
-                            <label for="healthBenefits1">Health Benefits Score (1-10)</label>
-                            <input type="number" id="healthBenefits1" min="1" max="10" placeholder="1-10" required>
+                            <label for="salary1">Annual Salary ($)</label>
+                            <input type="number" id="salary1" min="1" placeholder="e.g. 128000" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
-                        <div class="field-cell">
-                            <label for="retirementPlan1">Retirement Plan</label>
-                            <input type="text" id="retirementPlan1" class="input-retirement"
-                                placeholder="e.g. 401(k), Roth IRA">
-                        </div>
-
-                        <div class="field-cell">
-                            <label for="employerMatch1">Employer Match (%)</label>
-                            <input type="text" id="employerMatch1" class="input-match" placeholder="e.g. 5% up to 6%">
-                        </div>
-
-                        <div class="field-cell">
-                            <label for="relocation1">Relocating for Role?</label>
-                            <select id="relocation1" class="input-relocation">
-                                <option value="No" selected>No</option>
-                                <option value="Yes">Yes</option>
-                            </select>
-                        </div>
-
                         <div class="field-cell netpay-cell" hidden>
                             <label for="netPayAfterRelocation1">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation1" class="input-netpay"
-                                placeholder="e.g. 185000">
+                            <input type="number" id="netPayAfterRelocation1" class="input-netpay" placeholder="e.g. 119500">
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell">
+                            <label for="healthBenefits1">Health Benefits Score (1-10)</label>
+                            <input type="number" id="healthBenefits1" min="1" max="10" placeholder="e.g. 8" required>
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell">
+                            <label for="retirementPlan1">Retirement Plan</label>
+                            <input type="text" id="retirementPlan1" class="input-retirement" placeholder="e.g. 401(k)">
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell">
+                            <label for="employerMatch1">Employer Match (%)</label>
+                            <input type="text" id="employerMatch1" class="input-match" placeholder="e.g. 4%">
+                            <span class="field-error" aria-live="polite"></span>
                         </div>
                     </div>
                 </section>
@@ -122,25 +131,17 @@
                         </button>
                     </div>
 
-                    <div class="offer-row-grid">
+                    <div class="offer-row-grid card-grid-row">
                         <div class="field-cell">
                             <label for="companyName2">Company</label>
-                            <input type="text" id="companyName2" placeholder="e.g. Amazon" required>
+                            <input type="text" id="companyName2" placeholder="e.g. Nordstrom" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
                         <div class="field-cell">
                             <label for="jobTitle2">Job Title</label>
-                            <input type="text" id="jobTitle2" placeholder="e.g. Software Engineer" required>
+                            <input type="text" id="jobTitle2" placeholder="e.g. Data Analyst" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
-                        <div class="field-cell">
-                            <label for="salary2">Annual Salary ($)</label>
-                            <input type="number" id="salary2" min="1" placeholder="e.g. 95000" required>
-                            <span class="field-error" aria-live="polite"></span>
-                        </div>
-
                         <div class="field-cell">
                             <label for="workMode2">Work Mode</label>
                             <select id="workMode2" required>
@@ -151,42 +152,49 @@
                             </select>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
+                        <div class="field-cell relocation-cell">
+                            <span class="field-label label-relocation" id="relocation2-label">Relocation Required?</span>
+                            <div class="radio-options" role="radiogroup" aria-labelledby="relocation2-label">
+                                <label class="radio-pill">
+                                    <input type="radio" class="input-relocation" name="relocation2" value="No" checked>
+                                    <span>No</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" class="input-relocation" name="relocation2" value="Yes">
+                                    <span>Yes</span>
+                                </label>
+                            </div>
+                            <span class="field-error" aria-hidden="true"></span>
+                        </div>
                         <div class="field-cell">
                             <label for="vacationDays2">Paid Time Off (Days)</label>
                             <input type="number" id="vacationDays2" min="0" placeholder="e.g. 20" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
                         <div class="field-cell">
-                            <label for="healthBenefits2">Health Benefits Score (1-10)</label>
-                            <input type="number" id="healthBenefits2" min="1" max="10" placeholder="1-10" required>
+                            <label for="salary2">Annual Salary ($)</label>
+                            <input type="number" id="salary2" min="1" placeholder="e.g. 96500" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-
-                        <div class="field-cell">
-                            <label for="retirementPlan2">Retirement Plan</label>
-                            <input type="text" id="retirementPlan2" class="input-retirement"
-                                placeholder="e.g. 401(k), Roth IRA">
-                        </div>
-
-                        <div class="field-cell">
-                            <label for="employerMatch2">Employer Match (%)</label>
-                            <input type="text" id="employerMatch2" class="input-match" placeholder="e.g. 5% up to 6%">
-                        </div>
-
-                        <div class="field-cell">
-                            <label for="relocation2">Relocating for Role?</label>
-                            <select id="relocation2" class="input-relocation">
-                                <option value="No" selected>No</option>
-                                <option value="Yes">Yes</option>
-                            </select>
-                        </div>
-
                         <div class="field-cell netpay-cell" hidden>
                             <label for="netPayAfterRelocation2">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation2" class="input-netpay"
-                                placeholder="e.g. 185000">
+                            <input type="number" id="netPayAfterRelocation2" class="input-netpay" placeholder="e.g. 89000">
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell">
+                            <label for="healthBenefits2">Health Benefits Score (1-10)</label>
+                            <input type="number" id="healthBenefits2" min="1" max="10" placeholder="e.g. 7" required>
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell">
+                            <label for="retirementPlan2">Retirement Plan</label>
+                            <input type="text" id="retirementPlan2" class="input-retirement" placeholder="e.g. Roth 401(k)">
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell">
+                            <label for="employerMatch2">Employer Match (%)</label>
+                            <input type="text" id="employerMatch2" class="input-match" placeholder="e.g. 6% up to 50%">
+                            <span class="field-error" aria-live="polite"></span>
                         </div>
                     </div>
                 </section>
@@ -201,6 +209,7 @@
             <!-- Preference Criteria Weights -->
             <section id="preferenceCriteria">
                 <h2>Preference Criteria (Weights 1 - 10)</h2>
+                <p class="section-helper">Tell the tool what matters most to you. Higher weights count more toward each offer's final score.</p>
 
                 <div class="preferred-mode-row">
                     <label for="preferredWorkMode">Preferred Work Mode:</label>
@@ -239,6 +248,7 @@
             </section>
 
             <!-- Save & Evaluate Actions -->
+            <p class="section-helper actions-helper">Save to keep your offers in this browser, then evaluate to see how they rank side by side.</p>
             <div class="actions">
                 <button type="button" id="saveOfferBtn">Save Offers</button>
                 <button type="submit" id="evaluateBtn">Evaluate Offers</button>
@@ -268,25 +278,17 @@
                 <button type="button" class="removeOfferBtn">Delete</button>
             </div>
 
-            <div class="offer-row-grid">
+            <div class="offer-row-grid card-grid-row">
                 <div class="field-cell">
                     <label class="label-company">Company</label>
-                    <input type="text" class="input-company" placeholder="e.g. Amazon" required>
+                    <input type="text" class="input-company" placeholder="e.g. Providence" required>
                     <span class="field-error" aria-live="polite"></span>
                 </div>
-
                 <div class="field-cell">
                     <label class="label-title">Job Title</label>
-                    <input type="text" class="input-title" placeholder="e.g. Software Engineer" required>
+                    <input type="text" class="input-title" placeholder="e.g. UX Designer" required>
                     <span class="field-error" aria-live="polite"></span>
                 </div>
-
-                <div class="field-cell">
-                    <label class="label-salary">Annual Salary ($)</label>
-                    <input type="number" class="input-salary" min="1" placeholder="e.g. 95000" required>
-                    <span class="field-error" aria-live="polite"></span>
-                </div>
-
                 <div class="field-cell">
                     <label class="label-workmode">Work Mode</label>
                     <select class="input-workmode" required>
@@ -297,40 +299,49 @@
                     </select>
                     <span class="field-error" aria-live="polite"></span>
                 </div>
-
+                <div class="field-cell relocation-cell">
+                    <span class="field-label label-relocation">Relocation Required?</span>
+                    <div class="radio-options" role="radiogroup">
+                        <label class="radio-pill">
+                            <input type="radio" class="input-relocation" name="relocation-template" value="No" checked>
+                            <span>No</span>
+                        </label>
+                        <label class="radio-pill">
+                            <input type="radio" class="input-relocation" name="relocation-template" value="Yes">
+                            <span>Yes</span>
+                        </label>
+                    </div>
+                    <span class="field-error" aria-hidden="true"></span>
+                </div>
                 <div class="field-cell">
                     <label class="label-vacation">Paid Time Off (Days)</label>
                     <input type="number" class="input-vacation" min="0" placeholder="e.g. 18" required>
                     <span class="field-error" aria-live="polite"></span>
                 </div>
-
                 <div class="field-cell">
-                    <label class="label-benefits">Health Benefits Score (1-10)</label>
-                    <input type="number" class="input-benefits" min="1" max="10" placeholder="1-10" required>
+                    <label class="label-salary">Annual Salary ($)</label>
+                    <input type="number" class="input-salary" min="1" placeholder="e.g. 104000" required>
                     <span class="field-error" aria-live="polite"></span>
                 </div>
-
-                <div class="field-cell">
-                    <label>Retirement Plan</label>
-                    <input type="text" class="input-retirement" placeholder="e.g. 401(k), Roth IRA">
-                </div>
-
-                <div class="field-cell">
-                    <label>Employer Match (%)</label>
-                    <input type="text" class="input-match" placeholder="e.g. 5% up to 6%">
-                </div>
-
-                <div class="field-cell">
-                    <label class="label-relocation">Relocating for Role?</label>
-                    <select class="input-relocation">
-                        <option value="No" selected>No</option>
-                        <option value="Yes">Yes</option>
-                    </select>
-                </div>
-
                 <div class="field-cell netpay-cell" hidden>
                     <label class="label-netpay">Net Pay After Relocation ($)</label>
-                    <input type="number" class="input-netpay" placeholder="e.g. 185000">
+                    <input type="number" class="input-netpay" placeholder="e.g. 97250">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field-cell">
+                    <label class="label-benefits">Health Benefits Score (1-10)</label>
+                    <input type="number" class="input-benefits" min="1" max="10" placeholder="e.g. 9" required>
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field-cell">
+                    <label>Retirement Plan</label>
+                    <input type="text" class="input-retirement" placeholder="e.g. 403(b)">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field-cell">
+                    <label>Employer Match (%)</label>
+                    <input type="text" class="input-match" placeholder="e.g. 3%">
+                    <span class="field-error" aria-live="polite"></span>
                 </div>
             </div>
         </section>
