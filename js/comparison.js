@@ -531,6 +531,11 @@ function syncOfferRowBadges() {
 // Save & Delete Row Actions
 
 function deleteOfferRow(offerId, card) {
+    const nextCard = card
+        ? card.nextElementSibling || card.previousElementSibling
+        : null;
+    const addButton = document.getElementById("addOfferBtn");
+
     const updatedOffers = getSavedOffers().filter(
         offer => offer.id !== offerId
     );
@@ -543,6 +548,11 @@ function deleteOfferRow(offerId, card) {
         } else {
             card.remove();
             renumberOfferCards();
+
+            const focusTarget =
+                nextCard?.querySelector(".removeOfferBtn, .deleteRowBtn") ||
+                addButton;
+            focusTarget?.focus();
         }
     }
 

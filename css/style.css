@@ -1,25 +1,37 @@
 /* Design Tokens & Theme Variables */
 
 :root {
+    /* Page & Card Surfaces */
     --bg-main: #f4f6f9;
+    /* Page background */
     --surface-card: #ffffff;
+    /* Offer rows, inputs, and section panels */
     --surface-card-alt: #fff8f2;
+    /* Top recommendation highlight card */
     --surface-subtle: #f8fafc;
-    --text-main: #222222;
-    --text-muted: #666666;
-    --border-main: #cbd5e0;
-    --border-row: #edf2f7;
+    
+    /* Standard evaluation report cards */
 
-    /* Blue Accents */
+    /* Typography & Borders */
+    --text-main: #222222;
+    /* Headings, body text, and input values */
+    --text-muted: #666666;
+    /* Field labels, subtitles, and status text */
+    --border-main: #cbd5e0;
+    /* Card, input, and panel borders */
+    --border-row: #edf2f7;
+    /* Subtle row and header dividers */
+
+    /* Primary Interactive Accents (Buttons, Focus Rings, Sliders) */
     --color-blue-accent: #0088ff;
     --border-blue-frame: #4084c0;
     --blue-hover: #006ce6;
 
-    /* Orange Accents */
+    /* Winner & Recommendation Highlights */
     --color-orange-accent: #ff7700;
     --border-orange-frame: #c07c40;
 
-    /* Status Accents */
+    /* Row Status Badges */
     --badge-saved-bg: #dcfce7;
     --badge-saved-text: #166534;
     --badge-saved-border: #86efac;
@@ -228,6 +240,7 @@ h3 {
         opacity: 0;
         transform: translateY(-4px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
