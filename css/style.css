@@ -128,7 +128,7 @@ header h1 {
     aspect-ratio: 440 / 144;
     /* matches the SVG's viewBox so the logo is never squashed */
     flex-shrink: 0;
-    background-image: url("../images/Job-Offer-Evaluation-Tool-Logo-Light.svg");
+    background-image: url("../images/JOET-light.svg");
     background-repeat: no-repeat;
     background-position: left center;
     background-size: contain;
@@ -201,8 +201,8 @@ h3 {
 .offer-row {
     background-color: var(--surface-card);
     border: 1px solid var(--border-main);
-    border-top: 4px solid var(--border-blue-frame);
-    /* Steel Blue top accent, matching the "offer" card in the logo */
+    border-left: 4px solid var(--border-blue-frame);
+    /* Steel Blue left accent, matching the "offer" card in the logo */
     border-radius: 8px;
     padding: 0.85rem 1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -341,20 +341,24 @@ select:focus {
     margin-bottom: 0.2rem;
 }
 
+/* Helper text sits in a rounded, filled blue callout */
 .section-helper {
-    font-size: 0.86rem;
-    color: var(--text-muted);
-    line-height: 1.45;
-    max-width: 70ch;
-    margin-bottom: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--status-info-text);
+    line-height: 1.5;
+    background-color: var(--status-info-bg);
+    border: 1px solid rgba(64, 132, 192, 0.35);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.85rem;
 }
 
 .section-helper strong {
-    color: var(--text-main);
+    color: inherit;
 }
 
 .actions-helper {
-    margin: 0.25rem 0 0;
+    margin: 0.25rem 0 0.75rem;
 }
 
 /* Paired-Field Alignment (.card-grid-row)
@@ -520,7 +524,8 @@ button:active {
     font-size: 0.86rem;
     font-weight: 600;
     line-height: 1.35;
-    margin: 0.35rem 0 0.9rem;
+    margin: 1.25rem 0 0.9rem;
+    /* clear space between the Save/Evaluate buttons and the banner */
     padding: 0.6rem 0.85rem;
     border-radius: 6px;
     border: 1px solid var(--status-info-border);
@@ -817,7 +822,7 @@ body.dark-mode {
 }
 
 body.dark-mode .offer-row {
-    border-top-color: #4084c0;
+    border-left-color: #4084c0;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
@@ -830,7 +835,7 @@ body.dark-mode .radio-pill:has(input:checked) {
 }
 
 body.dark-mode .brand-logo {
-    background-image: url("../images/Job-Offer-Evaluation-Tool-Logo-Dark.svg");
+    background-image: url("../images/JOET-dark.svg");
 }
 
 body.dark-mode #themeToggleBtn {

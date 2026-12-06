@@ -97,23 +97,53 @@ function normalizeNumberInputValue(value) {
     return trimmed;
 }
 
+// Relocation Radio Helpers (segmented "No" / "Yes" pills)
+
+function getRelocationValue(card) {
+    const checked = card
+        ? card.querySelector(".input-relocation:checked")
+        : null;
+
+    return checked ? checked.value : "No";
+}
+
+function setRelocationValue(card, value) {
+    if (!card) return;
+
+    const target = value === "Yes" ? "Yes" : "No";
+
+    card.querySelectorAll(".input-relocation").forEach(radio => {
+        radio.checked = radio.value === target;
+    });
+}
+
 // Relocation Field Visibility Toggle
 
 function toggleRelocationNetPay(card) {
     if (!card) return;
 
-    const relocationSelect = card.querySelector(".input-relocation");
     const netPayCell = card.querySelector(".netpay-cell");
     const netPayInput = card.querySelector(".input-netpay");
 
-    if (!relocationSelect || !netPayCell) return;
+    if (!netPayCell) return;
 
-    const isRelocating = relocationSelect.value === "Yes";
+    const isRelocating = getRelocationValue(card) === "Yes";
     netPayCell.hidden = !isRelocating;
 
     if (!isRelocating && netPayInput) {
         netPayInput.value = "";
     }
+}
+
+// Save Status Banner (data-tone drives the banner color in CSS)
+
+function setSaveStatus(message, tone = "info") {
+    const status = document.getElementById("saveStatus");
+
+    if (!status) return;
+
+    status.textContent = message;
+    status.dataset.tone = message ? tone : "";
 }
 
 // Offer Extraction & Aggregation
@@ -132,10 +162,7 @@ function getOfferFromCard(card) {
 
     const offerId = card.dataset.offerId || card.id;
     const number = card.id === "offer1" ? "1" : "2";
-    const relocation = getValue(
-        `relocation${number}`,
-        ".input-relocation"
-    ) || "No";
+    const relocation = getRelocationValue(card);
 
     return {
         id: offerId,
@@ -292,7 +319,6 @@ function fillOfferCard(card, offer) {
         [`companyName${number}`, ".input-company", offer.companyName],
         [`jobTitle${number}`, ".input-title", offer.jobTitle],
         [`salary${number}`, ".input-salary", normalizeNumberInputValue(offer.salary)],
-        [`relocation${number}`, ".input-relocation", offer.relocation || "No"],
         [`netPayAfterRelocation${number}`, ".input-netpay", normalizeNumberInputValue(offer.netPay)],
         [`workMode${number}`, ".input-workmode", offer.workMode],
         [`vacationDays${number}`, ".input-vacation", normalizeNumberInputValue(offer.vacationDays)],
@@ -311,13 +337,14 @@ function fillOfferCard(card, offer) {
         }
     });
 
+    setRelocationValue(card, offer.relocation);
     toggleRelocationNetPay(card);
 }
 
 function clearFixedOfferCard(card) {
     card.querySelectorAll("input, select").forEach(field => {
         if (field.classList.contains("input-relocation")) {
-            field.value = "No";
+            field.checked = field.value === "No";
         } else {
             field.value = "";
         }
@@ -441,7 +468,6 @@ function createDynamicOfferCard(offer = null) {
         [".input-company", ".label-company", "company"],
         [".input-title", ".label-title", "title"],
         [".input-salary", ".label-salary", "salary"],
-        [".input-relocation", ".label-relocation", "relocation"],
         [".input-netpay", ".label-netpay", "netpay"],
         [".input-workmode", ".label-workmode", "workmode"],
         [".input-vacation", ".label-vacation", "vacation"],
@@ -470,6 +496,23 @@ function createDynamicOfferCard(offer = null) {
             input.id = fieldId;
             label.htmlFor = fieldId;
         }
+    });
+
+    // Give each cloned card its own radio group so "Yes"/"No" stay independent
+    const relocationLabel = card.querySelector(".label-relocation");
+    const relocationGroup = card.querySelector(".radio-options");
+    const relocationLabelId = `${offerId}-relocation-label`;
+
+    if (relocationLabel) {
+        relocationLabel.id = relocationLabelId;
+    }
+
+    if (relocationGroup) {
+        relocationGroup.setAttribute("aria-labelledby", relocationLabelId);
+    }
+
+    card.querySelectorAll(".input-relocation").forEach(radio => {
+        radio.name = `${offerId}-relocation`;
     });
 
     container.appendChild(card);
@@ -561,7 +604,7 @@ function deleteOfferRow(offerId, card) {
     const status = document.getElementById("saveStatus");
 
     if (status) {
-        status.textContent = "Offer removed.";
+        setSaveStatus("Offer removed.", "info");
     }
 }
 
@@ -570,8 +613,7 @@ function saveCurrentOffers() {
 
     if (!validateFilledOffers()) {
         if (status) {
-            status.textContent =
-                "Please enter an offer and fix the highlighted fields.";
+            setSaveStatus("Please enter an offer and fix the highlighted fields.", "error");
         }
         return;
     }
@@ -580,7 +622,7 @@ function saveCurrentOffers() {
 
     if (currentOffers.length === 0) {
         if (status) {
-            status.textContent = "Please enter at least one job offer.";
+            setSaveStatus("Please enter at least one job offer.", "error");
         }
         return;
     }
@@ -599,13 +641,13 @@ function saveCurrentOffers() {
 
     if (!setSavedOffers(updatedOffers)) {
         if (status) {
-            status.textContent = "Your offers could not be saved.";
+            setSaveStatus("Your offers could not be saved.", "error");
         }
         return;
     }
 
     if (status) {
-        status.textContent = "Offers saved successfully!";
+        setSaveStatus("Offers saved successfully!", "success");
     }
 
     syncOfferRowBadges();
@@ -635,7 +677,7 @@ function runOfferEvaluation({ shouldScroll = false } = {}) {
 
     if (offers.length === 0) {
         if (status) {
-            status.textContent = "Please enter at least one job offer to evaluate.";
+            setSaveStatus("Please enter at least one job offer to evaluate.", "error");
         }
         return;
     }
@@ -959,8 +1001,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 !validateFilledOffers()
             ) {
                 if (saveStatus) {
-                    saveStatus.textContent =
-                        "Please fix the highlighted fields before evaluating.";
+                    setSaveStatus("Please fix the highlighted fields before evaluating.", "error");
                 }
 
                 return;
@@ -981,8 +1022,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 !validateFilledOffers()
             ) {
                 if (saveStatus) {
-                    saveStatus.textContent =
-                        "Please fix the highlighted fields before evaluating.";
+                    setSaveStatus("Please fix the highlighted fields before evaluating.", "error");
                 }
 
                 return;

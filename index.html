@@ -27,7 +27,7 @@
             <!-- Offers section intro -->
             <div class="section-intro">
                 <h2>Your Job Offers</h2>
-                <p class="section-helper">Enter each offer's pay, time off, and benefits. Pick <strong>Yes</strong> under Relocation Required? to add your take-home pay after moving costs.</p>
+                <p class="section-helper">Fill in each offer below. If a job means moving, choose <strong>Yes</strong> for relocation and enter your net pay after moving costs.</p>
             </div>
 
             <!-- Stacked horizontal offer rows -->
@@ -83,6 +83,11 @@
                             </div>
                             <span class="field-error" aria-hidden="true"></span>
                         </div>
+                        <div class="field-cell netpay-cell" hidden>
+                            <label for="netPayAfterRelocation1">Net Pay After Relocation ($)</label>
+                            <input type="number" id="netPayAfterRelocation1" class="input-netpay" placeholder="e.g. 119500">
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
                         <div class="field-cell">
                             <label for="vacationDays1">Paid Time Off (Days)</label>
                             <input type="number" id="vacationDays1" min="0" placeholder="e.g. 15" required>
@@ -91,11 +96,6 @@
                         <div class="field-cell">
                             <label for="salary1">Annual Salary ($)</label>
                             <input type="number" id="salary1" min="1" placeholder="e.g. 128000" required>
-                            <span class="field-error" aria-live="polite"></span>
-                        </div>
-                        <div class="field-cell netpay-cell" hidden>
-                            <label for="netPayAfterRelocation1">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation1" class="input-netpay" placeholder="e.g. 119500">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -166,6 +166,11 @@
                             </div>
                             <span class="field-error" aria-hidden="true"></span>
                         </div>
+                        <div class="field-cell netpay-cell" hidden>
+                            <label for="netPayAfterRelocation2">Net Pay After Relocation ($)</label>
+                            <input type="number" id="netPayAfterRelocation2" class="input-netpay" placeholder="e.g. 89000">
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
                         <div class="field-cell">
                             <label for="vacationDays2">Paid Time Off (Days)</label>
                             <input type="number" id="vacationDays2" min="0" placeholder="e.g. 20" required>
@@ -174,11 +179,6 @@
                         <div class="field-cell">
                             <label for="salary2">Annual Salary ($)</label>
                             <input type="number" id="salary2" min="1" placeholder="e.g. 96500" required>
-                            <span class="field-error" aria-live="polite"></span>
-                        </div>
-                        <div class="field-cell netpay-cell" hidden>
-                            <label for="netPayAfterRelocation2">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation2" class="input-netpay" placeholder="e.g. 89000">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -313,6 +313,11 @@
                     </div>
                     <span class="field-error" aria-hidden="true"></span>
                 </div>
+                <div class="field-cell netpay-cell" hidden>
+                    <label class="label-netpay">Net Pay After Relocation ($)</label>
+                    <input type="number" class="input-netpay" placeholder="e.g. 97250">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
                 <div class="field-cell">
                     <label class="label-vacation">Paid Time Off (Days)</label>
                     <input type="number" class="input-vacation" min="0" placeholder="e.g. 18" required>
@@ -321,11 +326,6 @@
                 <div class="field-cell">
                     <label class="label-salary">Annual Salary ($)</label>
                     <input type="number" class="input-salary" min="1" placeholder="e.g. 104000" required>
-                    <span class="field-error" aria-live="polite"></span>
-                </div>
-                <div class="field-cell netpay-cell" hidden>
-                    <label class="label-netpay">Net Pay After Relocation ($)</label>
-                    <input type="number" class="input-netpay" placeholder="e.g. 97250">
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell">
