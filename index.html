@@ -4,17 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Offer Evaluation Tool</title>
+    <title>Joffer - The Job Offer Evaluation Tool</title>
     <link type="text/css" rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <header>
-        <!-- Full logo (icon + wordmark) is an SVG loaded by CSS.
-             The visually hidden text keeps the page title for screen readers. -->
-        <h1 class="brand-logo">
-            <span class="visually-hidden">Job Offer Evaluation Tool</span>
+    <header class="app-header">
+        <!-- Brand lockup: the Joffer logo loads from the images folder.
+             Both versions have alt text. CSS shows only the one that matches
+             the theme, and display: none also hides the other from screen readers,
+             so the name is announced once. -->
+        <h1 class="brand-lockup">
+            <img class="brand-logo brand-logo-light" src="images/JOET-light.svg"
+                alt="Joffer - The Job Offer Evaluation Tool" width="240" height="70">
+            <img class="brand-logo brand-logo-dark" src="images/JOET-dark.svg"
+                alt="Joffer - The Job Offer Evaluation Tool" width="240" height="70">
         </h1>
         <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false">
             🌙 Dark Mode
@@ -56,7 +61,7 @@
                         </div>
                         <div class="field-cell">
                             <label for="jobTitle1">Job Title</label>
-                            <input type="text" id="jobTitle1" placeholder="e.g. Software Engineer II" required>
+                            <input type="text" id="jobTitle1" placeholder="e.g. Web Developer" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -265,6 +270,15 @@
         </section>
 
     </main>
+
+    <!-- App Footer: lines up with the header and <main> (same --page-max-width) -->
+    <footer class="app-footer">
+        <p class="footer-brand">
+            <span class="footer-name">Joffer<span class="footer-dot">.</span></span>
+            The Job Offer Evaluation Tool
+        </p>
+        <p class="footer-copy">&copy; 2026 Joffer. All rights reserved.</p>
+    </footer>
 
     <!-- Dynamic Offer Row Template -->
     <template id="offerTemplate">

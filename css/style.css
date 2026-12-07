@@ -43,6 +43,9 @@
        Golden Chestnut, Steel Blue, Brilliant Azure) */
     --brand-carbon: #222222;
     --brand-grey: #7d7d7d;
+
+    /* Shared page width: header, <main>, and footer all use this so they line up */
+    --page-max-width: 900px;
     --steel-blue-text: #2f6fa8;
     /* Steel Blue darkened for readable text on white */
 
@@ -102,36 +105,39 @@ body {
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-header {
+/* App Header (top navbar): brand lockup on the left, theme toggle on the right */
+
+.app-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1120px;
-    margin: 0 auto 1rem;
     gap: 1rem;
+    max-width: var(--page-max-width);
+    margin: 0 auto 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-main);
 }
 
-header h1 {
-    color: var(--text-main);
-    font-size: 1.65rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+/* Brand lockup: the <h1> holds the logo images */
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    line-height: 0;
+    /* stops extra space under the image */
 }
-
-/* Brand Logo (layout 5A: icon + wordmark in one SVG file)
-   Light mode loads the light logo; the dark-mode override at the bottom
-   of this file swaps in the dark one. */
 
 .brand-logo {
+    display: block;
     width: 240px;
-    aspect-ratio: 440 / 144;
-    /* matches the SVG's viewBox so the logo is never squashed */
-    flex-shrink: 0;
-    background-image: url("../images/JOET-light.svg");
-    background-repeat: no-repeat;
-    background-position: left center;
-    background-size: contain;
+    height: auto;
+    /* keeps the logo's proportions, so it never stretches */
+}
+
+/* Show the light logo by default; the dark-mode override at the
+   bottom of this file swaps to the dark one */
+.brand-logo-dark {
+    display: none;
 }
 
 /* Hides text visually but keeps it readable by screen readers */
@@ -161,7 +167,7 @@ header h1 {
 }
 
 main {
-    max-width: 1120px;
+    max-width: var(--page-max-width);
     margin: 0 auto;
 }
 
@@ -467,6 +473,36 @@ select:focus {
     outline-offset: 2px;
 }
 
+/* App Footer: matches the header, aligned to the same page width */
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    max-width: var(--page-max-width);
+    margin: 2rem auto 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-main);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.app-footer p {
+    margin: 0;
+}
+
+.footer-name {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-right: 0.3rem;
+}
+
+.footer-dot {
+    color: #ff7700;
+}
+
 /* Add Offer & Primary Actions */
 
 .addOfferContainer {
@@ -760,13 +796,16 @@ body.dark-mode select.field-invalid {
         padding: 0.85rem;
     }
 
-    header {
+    .app-header {
         flex-direction: column;
         align-items: flex-start;
+        gap: 0.75rem;
     }
 
-    header h1 {
-        font-size: 1.4rem;
+    .app-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
     }
 
     .brand-logo {
@@ -834,8 +873,12 @@ body.dark-mode .radio-pill:has(input:checked) {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-body.dark-mode .brand-logo {
-    background-image: url("../images/JOET-dark.svg");
+body.dark-mode .brand-logo-light {
+    display: none;
+}
+
+body.dark-mode .brand-logo-dark {
+    display: block;
 }
 
 body.dark-mode #themeToggleBtn {
