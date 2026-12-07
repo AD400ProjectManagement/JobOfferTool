@@ -1,6 +1,4 @@
-# Joffer – Product Requirement Document
-
-*by CareerPath Solutions*
+# Joffer — Product Requirement Document
 
 **Live site:** https://ad400projectmanagement.github.io/JobOfferTool/
 **Repository:** https://github.com/AD400ProjectManagement/JobOfferTool
