@@ -1,37 +1,28 @@
 /* Design Tokens & Theme Variables */
 
 :root {
-    /* Page & Card Surfaces */
+    /* Surfaces */
     --bg-main: #f4f6f9;
-    /* Page background */
     --surface-card: #ffffff;
-    /* Offer rows, inputs, and section panels */
     --surface-card-alt: #fff8f2;
-    /* Top recommendation highlight card */
     --surface-subtle: #f8fafc;
-    
-    /* Standard evaluation report cards */
 
-    /* Typography & Borders */
+    /* Text & Borders */
     --text-main: #222222;
-    /* Headings, body text, and input values */
     --text-muted: #666666;
-    /* Field labels, subtitles, and status text */
     --border-main: #cbd5e0;
-    /* Card, input, and panel borders */
     --border-row: #edf2f7;
-    /* Subtle row and header dividers */
 
-    /* Primary Interactive Accents (Buttons, Focus Rings, Sliders) */
+    /* Brand Accents */
     --color-blue-accent: #0088ff;
     --border-blue-frame: #4084c0;
     --blue-hover: #006ce6;
-
-    /* Winner & Recommendation Highlights */
     --color-orange-accent: #ff7700;
     --border-orange-frame: #c07c40;
+    --brand-grey: #7d7d7d;
+    --page-max-width: 900px;
 
-    /* Row Status Badges */
+    /* Badges */
     --badge-saved-bg: #dcfce7;
     --badge-saved-text: #166534;
     --badge-saved-border: #86efac;
@@ -39,23 +30,13 @@
     --badge-salary-text: #92400e;
     --badge-salary-border: #fcd34d;
 
-    /* Brand palette extras (Carbon Black, Grey, White, Harvest Orange,
-       Golden Chestnut, Steel Blue, Brilliant Azure) */
-    --brand-carbon: #222222;
-    --brand-grey: #7d7d7d;
-
-    /* Shared page width: header, <main>, and footer all use this so they line up */
-    --page-max-width: 900px;
-    --steel-blue-text: #2f6fa8;
-    /* Steel Blue darkened for readable text on white */
-
-    /* Relocation radio pills */
+    /* Relocation Radio Pills */
     --pill-track: #eef1f5;
     --pill-text: #444444;
     --pill-active-bg: #ff7700;
     --pill-active-text: #222222;
 
-    /* #saveStatus banner tones */
+    /* Status Banner */
     --status-info-bg: #e8f1fa;
     --status-info-text: #245c8f;
     --status-info-border: #4084c0;
@@ -78,7 +59,6 @@ body.dark-mode {
     --border-row: #383838;
     --color-blue-accent: #0088ff;
     --blue-hover: #1a94ff;
-    --steel-blue-text: #5fa8ff;
 
     --badge-saved-bg: #14532d;
     --badge-saved-text: #86efac;
@@ -86,11 +66,28 @@ body.dark-mode {
     --badge-salary-bg: #451a03;
     --badge-salary-text: #fde68a;
     --badge-salary-border: #92400e;
+
+    --pill-track: #222222;
+    --pill-text: #d6d6d6;
+    --pill-active-bg: #ff7700;
+    --pill-active-text: #222222;
+
+    --status-info-bg: #1f2e3d;
+    --status-info-text: #9cc8f0;
+    --status-info-border: #4084c0;
+    --status-success-bg: #17301f;
+    --status-success-text: #8fdca8;
+    --status-success-border: #34a853;
+    --status-error-bg: #3b1e1e;
+    --status-error-text: #ffa8a3;
+    --status-error-border: #f87171;
 }
 
 /* Base & Layout Shell */
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -103,67 +100,6 @@ body {
     padding: 1.25rem;
     line-height: 1.4;
     transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-/* App Header (top navbar): brand lockup on the left, theme toggle on the right */
-
-.app-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    max-width: var(--page-max-width);
-    margin: 0 auto 1.25rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--border-main);
-}
-
-/* Brand lockup: the <h1> holds the logo images */
-.brand-lockup {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    line-height: 0;
-    /* stops extra space under the image */
-}
-
-.brand-logo {
-    display: block;
-    width: 240px;
-    height: auto;
-    /* keeps the logo's proportions, so it never stretches */
-}
-
-/* Show the light logo by default; the dark-mode override at the
-   bottom of this file swaps to the dark one */
-.brand-logo-dark {
-    display: none;
-}
-
-/* Hides text visually but keeps it readable by screen readers */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-#themeToggleBtn {
-    background-color: var(--surface-card);
-    color: var(--text-main);
-    border: 1px solid var(--border-main);
-    padding: 0.4rem 0.8rem;
-    font-size: 0.85rem;
-    white-space: nowrap;
-}
-
-#themeToggleBtn:hover {
-    background-color: var(--surface-subtle);
 }
 
 main {
@@ -186,7 +122,82 @@ h3 {
     color: var(--text-main);
 }
 
-/* Surfaces & Stacked Offer Rows */
+/* Header & Footer */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    max-width: var(--page-max-width);
+    margin: 0 auto 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-main);
+}
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    line-height: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 240px;
+    height: auto;
+}
+
+.brand-logo-dark {
+    display: none;
+}
+
+body.dark-mode .brand-logo-light {
+    display: none;
+}
+
+body.dark-mode .brand-logo-dark {
+    display: block;
+}
+
+#themeToggleBtn {
+    background-color: var(--surface-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+#themeToggleBtn:hover {
+    background-color: var(--surface-subtle);
+}
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    max-width: var(--page-max-width);
+    margin: 2rem auto 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-main);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.footer-name {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-right: 0.3rem;
+}
+
+.footer-dot {
+    color: var(--color-orange-accent);
+}
+
+/* Sections & Stacked Offer Rows */
 
 #preferenceCriteria,
 #comparisonReport {
@@ -208,7 +219,6 @@ h3 {
     background-color: var(--surface-card);
     border: 1px solid var(--border-main);
     border-left: 4px solid var(--border-blue-frame);
-    /* Steel Blue left accent, matching the "offer" card in the logo */
     border-radius: 8px;
     padding: 0.85rem 1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -273,12 +283,12 @@ h3 {
     transform: none;
 }
 
-/* Compact Horizontal Row Grid */
+/* Offer Row Grid & Fields */
 
 .offer-row-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.55rem 0.7rem;
+    gap: 0 0.7rem;
     align-items: start;
 }
 
@@ -330,58 +340,11 @@ select {
     min-height: 32px;
 }
 
-input:focus,
-select:focus {
-    outline: none;
-    border-color: var(--color-blue-accent);
-    box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.16);
-}
-
-/* Section Intros & Helper Text */
-
-.section-intro {
-    margin-bottom: 0.75rem;
-}
-
-.section-intro h2 {
-    margin-bottom: 0.2rem;
-}
-
-/* Helper text sits in a rounded, filled blue callout */
-.section-helper {
-    font-size: 0.88rem;
-    color: var(--status-info-text);
-    line-height: 1.5;
-    background-color: var(--status-info-bg);
-    border: 1px solid rgba(64, 132, 192, 0.35);
-    border-radius: 8px;
-    padding: 0.65rem 0.9rem;
-    margin-bottom: 0.85rem;
-}
-
-.section-helper strong {
-    color: inherit;
-}
-
-.actions-helper {
-    margin: 0.25rem 0 0.75rem;
-}
-
-/* Paired-Field Alignment (.card-grid-row)
-   Each cell spans three shared rows (label / control / error) through
-   subgrid, so a label that wraps to two lines or an inline error message
-   no longer pushes the neighboring inputs out of line. */
-
-.card-grid-row {
-    row-gap: 0;
-}
-
 @supports (grid-template-rows: subgrid) {
     .card-grid-row > .field-cell {
         display: grid;
         grid-row: span 3;
         grid-template-rows: subgrid;
-        row-gap: 0;
     }
 
     .card-grid-row > .field-cell > label,
@@ -396,25 +359,20 @@ select:focus {
     }
 }
 
-/* Breathing room between a row's error line and the next row's labels */
 .card-grid-row > .field-cell > .field-error {
     margin-bottom: 0.45rem;
 }
 
-/* Keep the Net Pay slot reserved while hidden so revealing it
-   does not reflow the rest of the row */
 .card-grid-row > .netpay-cell[hidden] {
     display: grid;
     visibility: hidden;
 }
 
-/* Net Pay: keep placeholder text readable (no clipping by the spinner) */
 .input-netpay {
     padding-right: 0.3rem;
-    min-width: 0;
 }
 
-/* Relocation Radio Pills (segmented toggle) */
+/* Relocation Radio Pills */
 
 .radio-options {
     display: grid;
@@ -438,7 +396,6 @@ select:focus {
 }
 
 .radio-pill input {
-    /* visually hidden but still focusable and announced */
     position: absolute;
     opacity: 0;
     width: 1px;
@@ -468,42 +425,30 @@ select:focus {
     font-weight: 700;
 }
 
-.radio-pill:has(input:focus-visible) {
-    outline: 2px solid var(--color-blue-accent);
-    outline-offset: 2px;
+/* Helpers, Buttons & Status Banner */
+
+.section-intro {
+    margin-bottom: 0.75rem;
 }
 
-/* App Footer: matches the header, aligned to the same page width */
-
-.app-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    max-width: var(--page-max-width);
-    margin: 2rem auto 0;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-main);
-    font-size: 0.82rem;
-    color: var(--text-muted);
+.section-intro h2 {
+    margin-bottom: 0.2rem;
 }
 
-.app-footer p {
-    margin: 0;
+.section-helper {
+    font-size: 0.88rem;
+    color: var(--status-info-text);
+    line-height: 1.5;
+    background-color: var(--status-info-bg);
+    border: 1px solid rgba(64, 132, 192, 0.35);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.85rem;
 }
 
-.footer-name {
-    font-weight: 700;
-    color: var(--text-main);
-    margin-right: 0.3rem;
+.actions-helper {
+    margin: 0.25rem 0 0.75rem;
 }
-
-.footer-dot {
-    color: #ff7700;
-}
-
-/* Add Offer & Primary Actions */
 
 .addOfferContainer {
     display: flex;
@@ -518,7 +463,6 @@ select:focus {
     padding: 0.45rem 0.95rem;
     font-size: 0.85rem;
     border-radius: 6px;
-    cursor: pointer;
 }
 
 #addOfferBtn:hover {
@@ -554,14 +498,11 @@ button:active {
     transform: translateY(0);
 }
 
-/* #saveStatus as a status banner; data-tone is set by setSaveStatus() */
-
 #saveStatus {
     font-size: 0.86rem;
     font-weight: 600;
     line-height: 1.35;
     margin: 1.25rem 0 0.9rem;
-    /* clear space between the Save/Evaluate buttons and the banner */
     padding: 0.6rem 0.85rem;
     border-radius: 6px;
     border: 1px solid var(--status-info-border);
@@ -586,7 +527,7 @@ button:active {
     border-color: var(--status-error-border);
 }
 
-/* Preferred Work Mode & Weight Sliders */
+/* Preference Criteria & Validation */
 
 .preferred-mode-row {
     display: flex;
@@ -656,14 +597,6 @@ select.field-invalid {
     background-color: #fff5f5;
 }
 
-input:user-invalid:focus,
-select:user-invalid:focus,
-input.field-invalid:focus,
-select.field-invalid:focus {
-    border-color: #dc2626;
-    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.16);
-}
-
 /* Evaluation Report */
 
 .report-subtitle {
@@ -712,12 +645,6 @@ select.field-invalid:focus {
     letter-spacing: 0.05em;
 }
 
-.winner-badge.tied-badge {
-    background-color: var(--color-orange-accent);
-    color: #ffffff;
-    border-color: var(--border-orange-frame);
-}
-
 .report-score-header {
     font-size: 1.05rem;
     font-weight: 700;
@@ -756,7 +683,7 @@ select.field-invalid:focus {
     color: var(--text-muted);
 }
 
-/* Dark Mode Overrides */
+/* Dark Mode Overrides & Accessibility */
 
 body.dark-mode input[type="text"],
 body.dark-mode input[type="number"],
@@ -777,6 +704,61 @@ body.dark-mode select.field-invalid {
     background-color: #3b2025;
     color: var(--text-main);
     border-color: #f87171;
+}
+
+body.dark-mode .offer-row {
+    border-left-color: var(--border-blue-frame);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .radio-pill:hover {
+    background-color: rgba(95, 168, 255, 0.14);
+}
+
+body.dark-mode .radio-pill:has(input:checked) {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #preferenceCriteria,
+body.dark-mode #comparisonReport {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .removeOfferBtn,
+body.dark-mode .deleteRowBtn {
+    color: #ff8a80;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+.radio-pill:has(input:focus-visible) {
+    outline: 2px solid var(--color-blue-accent);
+    outline-offset: 2px;
+}
+
+body.dark-mode button:focus-visible,
+body.dark-mode input:focus-visible,
+body.dark-mode select:focus-visible,
+body.dark-mode a:focus-visible,
+body.dark-mode .radio-pill:has(input:focus-visible) {
+    outline-color: #5fa8ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    button:hover {
+        transform: none;
+    }
 }
 
 /* Responsive Breakpoints */
@@ -838,59 +820,4 @@ body.dark-mode select.field-invalid {
     .actions button {
         width: 100%;
     }
-}
-
-/* Dark Mode Overrides: Brand Components
-   (radio pills, offer cards, #saveStatus banner, helper text) */
-
-body.dark-mode {
-    --pill-track: #222222;
-    --pill-text: #d6d6d6;
-    --pill-active-bg: #ff7700;
-    --pill-active-text: #222222;
-
-    --status-info-bg: #1f2e3d;
-    --status-info-text: #9cc8f0;
-    --status-info-border: #4084c0;
-    --status-success-bg: #17301f;
-    --status-success-text: #8fdca8;
-    --status-success-border: #34a853;
-    --status-error-bg: #3b1e1e;
-    --status-error-text: #ffa8a3;
-    --status-error-border: #f87171;
-}
-
-body.dark-mode .offer-row {
-    border-left-color: #4084c0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-body.dark-mode .radio-pill:hover {
-    background-color: rgba(95, 168, 255, 0.14);
-}
-
-body.dark-mode .radio-pill:has(input:checked) {
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-
-body.dark-mode .brand-logo-light {
-    display: none;
-}
-
-body.dark-mode .brand-logo-dark {
-    display: block;
-}
-
-body.dark-mode #themeToggleBtn {
-    background-color: var(--surface-card);
-}
-
-body.dark-mode #preferenceCriteria,
-body.dark-mode #comparisonReport {
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
-}
-
-body.dark-mode .removeOfferBtn,
-body.dark-mode .deleteRowBtn {
-    color: #ff8a80;
 }

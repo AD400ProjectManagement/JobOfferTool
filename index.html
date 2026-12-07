@@ -5,7 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joffer - The Job Offer Evaluation Tool</title>
+    <meta name="description"
+        content="Compare job offers side by side with custom 1–10 preference weights, relocation net pay, and local browser persistence using Joffer by CareerPath Solutions.">
     <link type="text/css" rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Dark.svg">
+    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Light.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Dark.svg" media="(prefers-color-scheme: dark)">
 </head>
 
 <body>
@@ -32,7 +37,8 @@
             <!-- Offers section intro -->
             <div class="section-intro">
                 <h2>Your Job Offers</h2>
-                <p class="section-helper">Fill in each offer below. If a job means moving, choose <strong>Yes</strong> for relocation and enter your net pay after moving costs.</p>
+                <p class="section-helper">Fill in each offer below. If a job means moving, choose <strong>Yes</strong>
+                    for relocation and enter your net pay after moving costs.</p>
             </div>
 
             <!-- Stacked horizontal offer rows -->
@@ -75,7 +81,8 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell relocation-cell">
-                            <span class="field-label label-relocation" id="relocation1-label">Relocation Required?</span>
+                            <span class="field-label label-relocation" id="relocation1-label">Relocation
+                                Required?</span>
                             <div class="radio-options" role="radiogroup" aria-labelledby="relocation1-label">
                                 <label class="radio-pill">
                                     <input type="radio" class="input-relocation" name="relocation1" value="No" checked>
@@ -90,7 +97,8 @@
                         </div>
                         <div class="field-cell netpay-cell" hidden>
                             <label for="netPayAfterRelocation1">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation1" class="input-netpay" placeholder="e.g. 119500">
+                            <input type="number" id="netPayAfterRelocation1" class="input-netpay"
+                                placeholder="e.g. 119500">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -158,7 +166,8 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell relocation-cell">
-                            <span class="field-label label-relocation" id="relocation2-label">Relocation Required?</span>
+                            <span class="field-label label-relocation" id="relocation2-label">Relocation
+                                Required?</span>
                             <div class="radio-options" role="radiogroup" aria-labelledby="relocation2-label">
                                 <label class="radio-pill">
                                     <input type="radio" class="input-relocation" name="relocation2" value="No" checked>
@@ -173,7 +182,8 @@
                         </div>
                         <div class="field-cell netpay-cell" hidden>
                             <label for="netPayAfterRelocation2">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation2" class="input-netpay" placeholder="e.g. 89000">
+                            <input type="number" id="netPayAfterRelocation2" class="input-netpay"
+                                placeholder="e.g. 89000">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -193,7 +203,8 @@
                         </div>
                         <div class="field-cell">
                             <label for="retirementPlan2">Retirement Plan</label>
-                            <input type="text" id="retirementPlan2" class="input-retirement" placeholder="e.g. Roth 401(k)">
+                            <input type="text" id="retirementPlan2" class="input-retirement"
+                                placeholder="e.g. Roth 401(k)">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -214,7 +225,8 @@
             <!-- Preference Criteria Weights -->
             <section id="preferenceCriteria">
                 <h2>Preference Criteria (Weights 1 - 10)</h2>
-                <p class="section-helper">Tell the tool what matters most to you. Higher weights count more toward each offer's final score.</p>
+                <p class="section-helper">Tell the tool what matters most to you. Higher weights count more toward each
+                    offer's final score.</p>
 
                 <div class="preferred-mode-row">
                     <label for="preferredWorkMode">Preferred Work Mode:</label>
@@ -253,7 +265,8 @@
             </section>
 
             <!-- Save & Evaluate Actions -->
-            <p class="section-helper actions-helper">Save to keep your offers in this browser, then evaluate to see how they rank side by side.</p>
+            <p class="section-helper actions-helper">Save to keep your offers in this browser, then evaluate to see how
+                they rank side by side.</p>
             <div class="actions">
                 <button type="button" id="saveOfferBtn">Save Offers</button>
                 <button type="submit" id="evaluateBtn">Evaluate Offers</button>
