@@ -38,19 +38,44 @@
     --badge-salary-bg: #fef3c7;
     --badge-salary-text: #92400e;
     --badge-salary-border: #fcd34d;
+
+    /* Brand palette extras (Carbon Black, Grey, White, Harvest Orange,
+       Golden Chestnut, Steel Blue, Brilliant Azure) */
+    --brand-carbon: #222222;
+    --brand-grey: #7d7d7d;
+    --steel-blue-text: #2f6fa8;
+    /* Steel Blue darkened for readable text on white */
+
+    /* Relocation radio pills */
+    --pill-track: #eef1f5;
+    --pill-text: #444444;
+    --pill-active-bg: #ff7700;
+    --pill-active-text: #222222;
+
+    /* #saveStatus banner tones */
+    --status-info-bg: #e8f1fa;
+    --status-info-text: #245c8f;
+    --status-info-border: #4084c0;
+    --status-success-bg: #e7f6ec;
+    --status-success-text: #1e6b3a;
+    --status-success-border: #34a853;
+    --status-error-bg: #fdecec;
+    --status-error-text: #b3261e;
+    --status-error-border: #dc2626;
 }
 
 body.dark-mode {
-    --bg-main: #12161f;
-    --surface-card: #1e2433;
-    --surface-card-alt: #2a211b;
-    --surface-subtle: #161b26;
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --border-main: #334155;
-    --border-row: #2d3748;
-    --color-blue-accent: #38bdf8;
-    --blue-hover: #0ea5e9;
+    --bg-main: #222222;
+    --surface-card: #2c2c2c;
+    --surface-card-alt: #33271d;
+    --surface-subtle: #262626;
+    --text-main: #f5f5f5;
+    --text-muted: #b8b8b8;
+    --border-main: #444444;
+    --border-row: #383838;
+    --color-blue-accent: #0088ff;
+    --blue-hover: #1a94ff;
+    --steel-blue-text: #5fa8ff;
 
     --badge-saved-bg: #14532d;
     --badge-saved-text: #86efac;
@@ -92,6 +117,34 @@ header h1 {
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
+}
+
+/* Brand Logo (layout 5A: icon + wordmark in one SVG file)
+   Light mode loads the light logo; the dark-mode override at the bottom
+   of this file swaps in the dark one. */
+
+.brand-logo {
+    width: 240px;
+    aspect-ratio: 440 / 144;
+    /* matches the SVG's viewBox so the logo is never squashed */
+    flex-shrink: 0;
+    background-image: url("../images/JOET-light.svg");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: contain;
+}
+
+/* Hides text visually but keeps it readable by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 #themeToggleBtn {
@@ -148,6 +201,8 @@ h3 {
 .offer-row {
     background-color: var(--surface-card);
     border: 1px solid var(--border-main);
+    border-left: 4px solid var(--border-blue-frame);
+    /* Steel Blue left accent, matching the "offer" card in the logo */
     border-radius: 8px;
     padding: 0.85rem 1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -247,7 +302,8 @@ h3 {
     }
 }
 
-.field-cell label {
+.field-cell > label,
+.field-cell > .field-label {
     font-size: 0.74rem;
     font-weight: 600;
     color: var(--text-muted);
@@ -273,6 +329,142 @@ select:focus {
     outline: none;
     border-color: var(--color-blue-accent);
     box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.16);
+}
+
+/* Section Intros & Helper Text */
+
+.section-intro {
+    margin-bottom: 0.75rem;
+}
+
+.section-intro h2 {
+    margin-bottom: 0.2rem;
+}
+
+/* Helper text sits in a rounded, filled blue callout */
+.section-helper {
+    font-size: 0.88rem;
+    color: var(--status-info-text);
+    line-height: 1.5;
+    background-color: var(--status-info-bg);
+    border: 1px solid rgba(64, 132, 192, 0.35);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.85rem;
+}
+
+.section-helper strong {
+    color: inherit;
+}
+
+.actions-helper {
+    margin: 0.25rem 0 0.75rem;
+}
+
+/* Paired-Field Alignment (.card-grid-row)
+   Each cell spans three shared rows (label / control / error) through
+   subgrid, so a label that wraps to two lines or an inline error message
+   no longer pushes the neighboring inputs out of line. */
+
+.card-grid-row {
+    row-gap: 0;
+}
+
+@supports (grid-template-rows: subgrid) {
+    .card-grid-row > .field-cell {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+
+    .card-grid-row > .field-cell > label,
+    .card-grid-row > .field-cell > .field-label {
+        align-self: end;
+    }
+
+    .card-grid-row > .field-cell > input,
+    .card-grid-row > .field-cell > select,
+    .card-grid-row > .field-cell > .radio-options {
+        align-self: start;
+    }
+}
+
+/* Breathing room between a row's error line and the next row's labels */
+.card-grid-row > .field-cell > .field-error {
+    margin-bottom: 0.45rem;
+}
+
+/* Keep the Net Pay slot reserved while hidden so revealing it
+   does not reflow the rest of the row */
+.card-grid-row > .netpay-cell[hidden] {
+    display: grid;
+    visibility: hidden;
+}
+
+/* Net Pay: keep placeholder text readable (no clipping by the spinner) */
+.input-netpay {
+    padding-right: 0.3rem;
+    min-width: 0;
+}
+
+/* Relocation Radio Pills (segmented toggle) */
+
+.radio-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 3px;
+    min-height: 32px;
+    background-color: var(--pill-track);
+    border: 1px solid var(--border-main);
+    border-radius: 999px;
+}
+
+.radio-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.radio-pill input {
+    /* visually hidden but still focusable and announced */
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+}
+
+.radio-pill span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--pill-text);
+    padding: 0.2rem 0.6rem;
+    line-height: 1.2;
+}
+
+.radio-pill:hover {
+    background-color: rgba(64, 132, 192, 0.12);
+}
+
+.radio-pill:has(input:checked) {
+    background-color: var(--pill-active-bg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.radio-pill input:checked + span {
+    color: var(--pill-active-text);
+    font-weight: 700;
+}
+
+.radio-pill:has(input:focus-visible) {
+    outline: 2px solid var(--color-blue-accent);
+    outline-offset: 2px;
 }
 
 /* Add Offer & Primary Actions */
@@ -326,12 +518,36 @@ button:active {
     transform: translateY(0);
 }
 
+/* #saveStatus as a status banner; data-tone is set by setSaveStatus() */
+
 #saveStatus {
     font-size: 0.86rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    min-height: 1.2rem;
-    margin-bottom: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 1.25rem 0 0.9rem;
+    /* clear space between the Save/Evaluate buttons and the banner */
+    padding: 0.6rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid var(--status-info-border);
+    border-left-width: 5px;
+    background-color: var(--status-info-bg);
+    color: var(--status-info-text);
+}
+
+#saveStatus:empty {
+    display: none;
+}
+
+#saveStatus[data-tone="success"] {
+    background-color: var(--status-success-bg);
+    color: var(--status-success-text);
+    border-color: var(--status-success-border);
+}
+
+#saveStatus[data-tone="error"] {
+    background-color: var(--status-error-bg);
+    color: var(--status-error-text);
+    border-color: var(--status-error-border);
 }
 
 /* Preferred Work Mode & Weight Sliders */
@@ -553,6 +769,10 @@ body.dark-mode select.field-invalid {
         font-size: 1.4rem;
     }
 
+    .brand-logo {
+        width: 200px;
+    }
+
     .preferred-mode-row {
         flex-direction: column;
         align-items: stretch;
@@ -568,6 +788,10 @@ body.dark-mode select.field-invalid {
         grid-template-columns: 1fr;
     }
 
+    .card-grid-row > .netpay-cell[hidden] {
+        display: none;
+    }
+
     .actions {
         flex-direction: column;
     }
@@ -575,4 +799,55 @@ body.dark-mode select.field-invalid {
     .actions button {
         width: 100%;
     }
+}
+
+/* Dark Mode Overrides: Brand Components
+   (radio pills, offer cards, #saveStatus banner, helper text) */
+
+body.dark-mode {
+    --pill-track: #222222;
+    --pill-text: #d6d6d6;
+    --pill-active-bg: #ff7700;
+    --pill-active-text: #222222;
+
+    --status-info-bg: #1f2e3d;
+    --status-info-text: #9cc8f0;
+    --status-info-border: #4084c0;
+    --status-success-bg: #17301f;
+    --status-success-text: #8fdca8;
+    --status-success-border: #34a853;
+    --status-error-bg: #3b1e1e;
+    --status-error-text: #ffa8a3;
+    --status-error-border: #f87171;
+}
+
+body.dark-mode .offer-row {
+    border-left-color: #4084c0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .radio-pill:hover {
+    background-color: rgba(95, 168, 255, 0.14);
+}
+
+body.dark-mode .radio-pill:has(input:checked) {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .brand-logo {
+    background-image: url("../images/JOET-dark.svg");
+}
+
+body.dark-mode #themeToggleBtn {
+    background-color: var(--surface-card);
+}
+
+body.dark-mode #preferenceCriteria,
+body.dark-mode #comparisonReport {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .removeOfferBtn,
+body.dark-mode .deleteRowBtn {
+    color: #ff8a80;
 }
