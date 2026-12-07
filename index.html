@@ -7,24 +7,20 @@
     <title>Joffer - The Job Offer Evaluation Tool</title>
     <meta name="description"
         content="Compare job offers side by side with custom 1–10 preference weights, relocation net pay, and local browser persistence using Joffer by CareerPath Solutions.">
-    <link type="text/css" rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Dark.svg">
     <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Light.svg" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Dark.svg" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Light.svg">
+    <link type="text/css" rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
     <header class="app-header">
-        <!-- Brand lockup: the Joffer logo loads from the images folder.
-             Both versions have alt text. CSS shows only the one that matches
-             the theme, and display: none also hides the other from screen readers,
-             so the name is announced once. -->
         <h1 class="brand-lockup">
-            <img class="brand-logo brand-logo-light" src="images/JOET-light.svg"
-                alt="Joffer - The Job Offer Evaluation Tool" width="240" height="70">
-            <img class="brand-logo brand-logo-dark" src="images/JOET-dark.svg"
-                alt="Joffer - The Job Offer Evaluation Tool" width="240" height="70">
+            <img class="brand-logo brand-logo-light" src="images/JOET-career-light.svg"
+                alt="Joffer by CareerPath Solutions" width="240" height="70">
+            <img class="brand-logo brand-logo-dark" src="images/JOET-career-dark.svg"
+                alt="Joffer by CareerPath Solutions" width="240" height="70">
         </h1>
         <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false">
             🌙 Dark Mode
@@ -54,7 +50,7 @@
                                 Salary</span>
                         </div>
                         <button type="button" class="deleteRowBtn" data-offer-id="offer1"
-                            aria-label="Delete Job Offer 1">
+                            aria-label="Delete Job Offer 1" style="display: none;">
                             Delete
                         </button>
                     </div>
@@ -93,7 +89,7 @@
                                     <span>Yes</span>
                                 </label>
                             </div>
-                            <span class="field-error" aria-hidden="true"></span>
+                            <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell netpay-cell" hidden>
                             <label for="netPayAfterRelocation1">Net Pay After Relocation ($)</label>
@@ -139,7 +135,7 @@
                                 Salary</span>
                         </div>
                         <button type="button" class="deleteRowBtn" data-offer-id="offer2"
-                            aria-label="Delete Job Offer 2">
+                            aria-label="Delete Job Offer 2" style="display: none;">
                             Delete
                         </button>
                     </div>
@@ -178,7 +174,7 @@
                                     <span>Yes</span>
                                 </label>
                             </div>
-                            <span class="field-error" aria-hidden="true"></span>
+                            <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell netpay-cell" hidden>
                             <label for="netPayAfterRelocation2">Net Pay After Relocation ($)</label>
@@ -284,13 +280,13 @@
 
     </main>
 
-    <!-- App Footer: lines up with the header and <main> (same --page-max-width) -->
+    <!-- App Footer -->
     <footer class="app-footer">
         <p class="footer-brand">
             <span class="footer-name">Joffer<span class="footer-dot">.</span></span>
-            The Job Offer Evaluation Tool
+            by CareerPath Solutions
         </p>
-        <p class="footer-copy">&copy; 2026 Joffer. All rights reserved.</p>
+        <p class="footer-copy">&copy; 2026 CareerPath Solutions. All rights reserved.</p>
     </footer>
 
     <!-- Dynamic Offer Row Template -->
@@ -302,7 +298,7 @@
                     <span class="offer-badge badge-saved" style="display: none;">✓ Saved</span>
                     <span class="offer-badge badge-highest-salary" style="display: none;">⭐ Highest Salary</span>
                 </div>
-                <button type="button" class="removeOfferBtn">Delete</button>
+                <button type="button" class="removeOfferBtn" style="display: none;">Delete</button>
             </div>
 
             <div class="offer-row-grid card-grid-row">
@@ -338,7 +334,7 @@
                             <span>Yes</span>
                         </label>
                     </div>
-                    <span class="field-error" aria-hidden="true"></span>
+                    <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell netpay-cell" hidden>
                     <label class="label-netpay">Net Pay After Relocation ($)</label>
@@ -361,12 +357,12 @@
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell">
-                    <label>Retirement Plan</label>
+                    <label class="label-retirement">Retirement Plan</label>
                     <input type="text" class="input-retirement" placeholder="e.g. 403(b)">
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell">
-                    <label>Employer Match (%)</label>
+                    <label class="label-match">Employer Match (%)</label>
                     <input type="text" class="input-match" placeholder="e.g. 3%">
                     <span class="field-error" aria-live="polite"></span>
                 </div>

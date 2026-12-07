@@ -13,6 +13,8 @@
 | v.4 | 10/10/2026 | Alexandra Cole |
 | v.5 | 10/11/2026 | Patience Kalanga |
 | v.6 | 12/4/2026 | Patience Kalanga – Migrated to Markdown, rebranded to Joffer, updated for Sprint 2 (AD-38) |
+| v.7 | 12/7/2026 | Amber Renfroe – Aligned PRD features, personas, and scoring details strictly with built MVP |
+| v.8 | 12/7/2026 | Amber Renfroe – Updated folder references (`css/`, `js/`, `images/`, `docs/`), negative relocation net pay formatting/scoring, and links to `projectcharter.md` and `sdd.md` |
 
 ## Document Details
 
@@ -24,88 +26,85 @@
 | Document Owner | Alexandra Cole |
 | Designer | Melkam Worku |
 | Tech Lead | Amber Renfroe |
-| Technical Writers | Patience Kalanga |
+| Technical Writer | Patience Kalanga |
 | QA | Alexandra Cole |
 
 ## Objective
 
-Create a comparison tool for job offers based off of user selected priorities and criteria that blends seamlessly with other CareerPath Solutions features.
+Create a client-side job offer evaluation and comparison tool based on user-selected priorities (`1–10` weights) and offer metrics that blends seamlessly with other CareerPath Solutions features.
 
 ## Success Metrics
 
 | Goal | Metric |
 | --- | --- |
-| Improve Career Indecisiveness | At least 30% reduction on self reported indecisiveness on exit survey |
-| Decrease Time Compiling Offers | At least 30% reduction on time spent comparing job offers that meet the users criteria and priorities |
+| Improve Career Indecisiveness | At least 30% reduction on self-reported indecisiveness on exit survey |
+| Decrease Time Compiling Offers | At least 30% reduction on time spent comparing job offers that meet the user's criteria and priorities |
 | User Completion | At least 70% of users fully compare two offers at least once |
 
 ## Assumptions
 
-- **Melkam Worku:** Two or more job offers to compare. Users need a simple tool to help them compare job offers and make better career decisions.
-- **Patience Kalanga:** Users already know the details of their job offers, such as salary, bonus, benefits, and work hours, and will enter them accurately.
-- Joffer runs entirely in the browser (client-side HTML, CSS, and JavaScript). No user account, backend service, or internal API is required.
+- **Melkam Worku:** Users have two or more job offers to compare and need a clear, structured interface to weigh trade-offs side by side.
+- **Patience Kalanga:** Users already know the details of their job offers—such as company name, job title, annual salary, work mode, PTO days, health benefits rating, retirement plan, employer match, and relocation net pay—and enter them manually.
+- Joffer runs entirely in the browser (client-side HTML5, CSS3, and vanilla ES6 JavaScript across `index.html`, `css/style.css`, and `js/comparison.js`). No user account, backend service, or internal API is required.
 
 ## Competitive Analysis
 
 Are there any other companies solving this problem? What are their strengths or weaknesses that we could capitalize on?
 
-- **Melkam Worku – Indeed:** Indeed helps people find jobs and learn about companies. Its strength is having many job listings. Weakness is that users may need to compare job offers themselves. Our tool can focus more on comparing job offers side by side.
-- **Amber Renfroe – Glassdoor:** Strength: large amount of company reviews. Weakness: does not have a job offer comparison tool.
-- **Patience Kalanga – Levels.fyi:** Levels.fyi helps people compare pay at tech companies, including salary, bonus, and stock. Strength: it has detailed and reliable pay data. Weakness: it does not let users enter their own offers and compare benefits, work hours, and lifestyle side by side. Our tool can focus on comparing the full offer in one simple view.
+- **Melkam Worku – Indeed:** Indeed helps people find jobs and learn about companies. Its strength is having many job listings. Weakness is that users have to compare competing job offers manually outside the platform. Joffer focuses directly on side-by-side weighted offer evaluation.
+- **Amber Renfroe – Glassdoor:** Strength: large amount of company reviews and salary estimates. Weakness: does not provide a personalized, multi-offer weighted comparison calculator.
+- **Patience Kalanga – Levels.fyi:** Levels.fyi helps people compare compensation benchmarks at tech companies. Weakness: it does not let users enter their own competing offers across non-tech and tech roles and weight salary, work mode, benefits, PTO, and relocation costs side side.
 
-## Persona
+## Personas
 
-Who are the target persona for this product, and which is the key persona?
-
-- **Melkam Worku – Work-Life Balance Seeker:** People who want to compare work hours, remote work, vacation days, and benefits to find a job that fits their lifestyle.
-- **Amber Renfroe – Relocating Professional:** Compares region-based salary, cost of living, and state tax along with traditional data like hours and benefits.
-- **Patience Kalanga – Recent Graduate:** Someone with their first job offers who wants to compare starting salary, benefits, and growth opportunities to pick the best first job.
+- **Melkam Worku – Work-Life Balance Seeker:** Compares work mode (`Remote`, `Hybrid`, `On-site`), paid time off (PTO days), and benefits alongside pay to choose a role that fits personal and lifestyle priorities.
+- **Amber Renfroe – Relocating Professional:** Weighs annual salary against relocation requirements and estimated net pay after moving costs alongside work mode and benefits.
+- **Patience Kalanga – Recent Graduate:** Evaluates initial career offers by weighing starting annual salary against health benefits, retirement plan/employer match, PTO days, and work mode.
 
 ## User Scenarios
 
-These are full stories about how various personas will use the product in context.
-
-- **Melkam Worku:** A person wants a job that fits their lifestyle. They use the Job Offer Evaluation Tool to compare work hours, remote work options, vacation days, and benefits from two job offers. The tool helps them choose the job that best fits their personal and family needs.
-- **Amber Renfroe:** Sam has 3 job offers. One that is fully remote, one that is hybrid, and one that is completely in office, but would require relocating. Using our tool, Sam can compare the offers and calculate which is the better deal for them.
-- **Patience Kalanga:** Maria just graduated and has two job offers. One pays more but has fewer benefits, and the other pays less but offers better health insurance and flexible hours. She enters both offers into the tool and sees them side by side, which helps her choose the job that fits her needs.
+- **Melkam Worku:** A candidate wants a role that supports work-life balance. They enter two offers into Joffer, set **Preferred Work Mode** to `Remote`, raise the weights on **Work Mode** and **Vacation/PTO**, and run **Evaluate Offers** to see which package aligns best with their lifestyle.
+- **Amber Renfroe:** Sam has 3 job offers: one fully remote, one hybrid, and one on-site requiring relocation. Sam clicks **+ Add Another Offer**, toggles **Relocation Required?** to **Yes** on the third offer to enter **Net Pay After Relocation ($)**, and compares all three offers side by side.
+- **Patience Kalanga:** Maria just graduated and has two offers—one with higher base pay and another with a stronger health benefits score, employer retirement match, and more PTO days. She enters both offers, adjusts her `1–10` priority sliders, and reviews the weighted scores (`out of 10`) in the Comparison Report.
 
 ## Requirements
 
-### Core Features
+### Core MVP Features
 
 | Requirement | User Story | Importance | Jira Issue | Notes |
 | --- | --- | --- | --- | --- |
-| Compares Work Hours | As a job seeker, I want to compare work hours for different job offers so that I can choose a job that best fits my lifestyle. | HIGH | AD-1 | Melkam Worku. The tool should clearly show the work hours for job offer. |
-| Healthcare & Benefits Comparison Matrix | As a working parent, I need to compare medical, vision, and dental benefits to ensure I'm picking the best coverage for myself and my family. | HIGH | AD-1 | Amber Renfroe |
-| Salary and Bonus Comparison | As a recent graduate, I want to compare the salary and bonus of each job offer, so that I can see which one pays me more overall. | HIGH | AD-1 | Patience Kalanga. The tool should show the base salary and bonus of each offer side by side, so it is easy to see the difference. |
+| Work Mode & Lifestyle Comparison | As a job seeker, I want to compare work mode (`Remote`, `Hybrid`, `On-site`) and PTO days across offers against my preferred work mode so that I can choose a job that fits my lifestyle. | HIGH | AD-1 | Melkam Worku. Evaluates work mode match (`10` exact match, `7` hybrid overlap, `4` mismatch) and relative PTO days. |
+| Healthcare & Retirement Benefits Evaluation | As a job seeker, I need to compare health benefits (`1–10` rating), retirement plans, and employer match percentages to ensure I pick strong overall coverage. | HIGH | AD-1 | Amber Renfroe. Combines health benefits rating with parsed employer match / retirement plan score. |
+| Annual Salary & Compensation Comparison | As a job seeker, I want to compare annual salary across offers with a `⭐ Highest Salary` indicator and normalized scoring so I can see how pay stacks up against non-salary perks. | HIGH | AD-1 | Patience Kalanga. Highlights top-paying row(s) inline and normalizes pay on a `0–10` scale. |
 
 ### Sprint 2 Features
 
 | Requirement | User Story | Importance | Jira Issue | Notes |
 | --- | --- | --- | --- | --- |
-| Add and Remove Offers (`#addOfferBtn`, `#offerTemplate`) | As a job seeker with more than two offers, I want to add and remove offer cards so that I can compare every offer I have. | HIGH | AD-26 | New cards are cloned from `#offerTemplate`, renumbered automatically, and keep unique IDs and labels. |
-| Weighted Evaluation (1–10 sliders and offer evaluator) | As a job seeker, I want to rate how important salary, work mode, benefits, and vacation are on a 1–10 scale so that the evaluation reflects my priorities. | HIGH | AD-30 | Slider weights feed the offer evaluator (`runOfferEvaluation`), which scores each offer and highlights the top recommendation. |
-| Relocation Net Pay | As a relocating professional, I want to enter my estimated net pay after relocation, including negative values, so that I can see the real value of an offer. | MEDIUM | AD-26 | Net Pay After Relocation ($) field accepts positive and negative numbers and is shown in the comparison report. |
-| Inline Validation (`.field-error`) | As a user, I want clear inline messages when a required field is missing or invalid so that I can fix mistakes before saving or evaluating. | HIGH | AD-30 | Errors use the `.field-error` style and appear next to the field. |
-| Light/Dark Theme Parity | As a user, I want the app to look good and stay readable in both Light and Dark mode. | MEDIUM | AD-31 | All form controls, badges, and reports are styled for both themes. |
-| JS/CSS Optimization | As a user, I want the app to load quickly and respond smoothly. | MEDIUM | AD-27 | Remove unused CSS and duplicated JavaScript logic. |
-| WCAG Accessibility | As a user with accessibility needs, I want to use the tool with a keyboard and a screen reader. | HIGH | AD-28 | Labels, ARIA live regions, ARIA state on the theme toggle, and focus management after deleting an offer. |
+| Add, Save, and Delete Offers (`#addOfferBtn`, `#offerTemplate`) | As a job seeker with two or more offers, I want to add dynamic offer rows, save offers locally, and delete saved offers so that I can manage all my options cleanly. | HIGH | AD-26 | Clones `#offerTemplate`, auto-renumbers rows, displays `✓ Saved` badges, and shows `Delete` only on saved rows. |
+| Weighted Evaluation (`1–10` Sliders & Comparison Report) | As a job seeker, I want to rate how important Salary, Work Mode, Benefits, and Vacation/PTO are on a `1–10` scale so that the evaluation reflects my priorities. | HIGH | AD-30 | `runOfferEvaluation()` computes weighted composite scores (`0.0–10.0`) and highlights the top offer or tie. |
+| Conditional Relocation Net Pay | As a relocating professional, I want to toggle **Relocation Required?** (`No` / `Yes`) to enter **Net Pay After Relocation ($)** (including `$0` and negative values) so moving costs are reflected in the comparison. | MEDIUM | AD-26 | Reveals `.netpay-cell` when `Yes` is selected; factors positive, zero, or negative relocation net pay into pay scoring and displays formatted currency in the report. |
+| Inline Validation (`.field-error`) | As a user, I want clear inline error messages when a required field is missing or out of range so that I can fix mistakes before saving or evaluating. | HIGH | AD-30 | Validates required inputs and min/max bounds inline with ARIA live error announcements. |
+| Light/Dark Theme Parity | As a user, I want the app to remain readable and visually consistent in both Light and Dark mode. | MEDIUM | AD-31 | Theme toggle persists in `localStorage`, respects `prefers-color-scheme`, and swaps theme-matched SVG logos (`images/`). |
+| Performance & Asset Optimization | As a user, I want the app to load quickly without layout shifts or non-composited animations. | MEDIUM | AD-27 | High-contrast accessible tokens (`css/style.css`) and GPU-composited transitions (`transform` / `opacity`). |
+| WCAG Accessibility | As a user with keyboard or screen-reader needs, I want full label associations, live status announcements, and predictable focus management. | HIGH | AD-28 | Semantic landmarks, `aria-live` status/report regions, `aria-pressed` theme toggle, and focus restoration on row removal. |
 
 ## Open Questions
 
 | # | Question | Answer | Date Answered |
 | --- | --- | --- | --- |
-| 1 | **Melkam Worku:** How are users going to enter their job offer information? | Users are going to enter their job details manually, including salary, benefits, work flexibility and work hours. | 10/09/2026 |
-| 2 | **Amber Renfroe:** How will data be stored? | Joffer automatically saves offers in the user's browser using `localStorage`. No account creation or sign-in is required. Saved offers stay on the same device and browser. | 10/9/2026 (updated 12/4/2026) |
-| 3 | **Patience Kalanga:** How will users see the results of the comparison? | The tool will show the job offers side by side in one simple view, so users can easily see the differences in salary, bonus, benefits, and work hours. | 10/11/2026 |
+| 1 | **Melkam Worku:** How are users going to enter their job offer information? | Users enter job offer details manually in stacked horizontal offer rows, including company, job title, work mode, relocation status/net pay, PTO days, annual salary, health benefits score (`1–10`), retirement plan, and employer match (%). | 10/09/2026 (updated 12/7/2026) |
+| 2 | **Amber Renfroe:** How will data be stored? | Joffer saves offers and theme preferences in the user's browser using `localStorage` when **Save Offers** is clicked. No account creation or backend server is required. | 10/9/2026 (updated 12/4/2026) |
+| 3 | **Patience Kalanga:** How will users see the results of the comparison? | Clicking **Evaluate Offers** renders side-by-side comparison cards showing each offer's weighted score (`out of 10`), all entered metrics, and a `⭐ Top Recommendation ⭐` (or `⭐ Tied — Both Strong Options ⭐`) badge. | 10/11/2026 (updated 12/7/2026) |
 
 ## Out of Scope
 
 - AI Chatbot
-- Mobile Applications
-- Dedicated relational SQL databases
-- Auth0 and user accounts (sign-in, account creation)
-- Print/PDF export of the comparison report (`#exportBtn`, removed)
+- Native iOS/Android mobile applications
+- Dedicated backend servers or relational SQL databases
+- User accounts and authentication (sign-in / registration)
+- Separate bonus, equity/RSU, or career-growth scoring fields
+- Print/PDF export of the comparison report
 
 ## Reference Materials
 
@@ -114,5 +113,5 @@ These are full stories about how various personas will use the product in contex
 
 ## Related Content
 
-- [Project Charter](project-charter.md)
-- Software Design Document
+- [Project Charter](projectcharter.md)
+- [Software Design Document (SDD)](sdd.md)
