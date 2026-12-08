@@ -625,6 +625,28 @@ function createDynamicOfferCard(offer = null) {
         label.htmlFor = fieldId;
     });
 
+    // Give each cloned tooltip a unique ID and link it to its trigger and input
+    card.querySelectorAll(".tooltip-text[data-tooltip]").forEach(tip => {
+        const tipId = `${offerId}-${tip.dataset.tooltip}-tip`;
+        const fieldCell = tip.closest(".field-cell");
+        const trigger = tip.parentElement.querySelector(".tooltip-trigger");
+        // A radio group is described as a whole; other fields by their input
+        const input = fieldCell
+            ? fieldCell.querySelector(".radio-options") ||
+              fieldCell.querySelector("input, select")
+            : null;
+
+        tip.id = tipId;
+
+        if (trigger) {
+            trigger.setAttribute("aria-describedby", tipId);
+        }
+
+        if (input) {
+            input.setAttribute("aria-describedby", tipId);
+        }
+    });
+
     // Give each cloned card its own radio group so "Yes"/"No" stay independent
     const relocationLabel = card.querySelector(".label-relocation");
     const relocationGroup = card.querySelector(".radio-options");
@@ -1059,6 +1081,44 @@ function renderEvaluationReport(offers, shouldScroll = false) {
     }
 }
 
+// Tooltips
+
+// Esc closes any open tooltip without moving focus (WCAG 1.4.13);
+// it can show again once the pointer or focus moves to a trigger
+function initTooltips() {
+    const reopen = event => {
+        const tooltip = event.target.closest
+            ? event.target.closest(".tooltip")
+            : null;
+
+        if (tooltip) {
+            tooltip.classList.remove("tooltip-dismissed");
+        }
+    };
+
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+
+        document.querySelectorAll(".tooltip").forEach(tooltip => {
+            tooltip.classList.add("tooltip-dismissed");
+        });
+    });
+
+    document.addEventListener("focusin", reopen);
+    document.addEventListener("mouseover", reopen);
+
+    // Clear the dismissed state once focus or the pointer leaves the tooltip
+    document.addEventListener("focusout", event => {
+        const tooltip = event.target.closest
+            ? event.target.closest(".tooltip")
+            : null;
+
+        if (tooltip && !tooltip.contains(event.relatedTarget)) {
+            tooltip.classList.remove("tooltip-dismissed");
+        }
+    });
+}
+
 // Theme & Weight Slider Controls
 
 // Initialize light/dark theme toggle from saved preference or system setting
@@ -1149,6 +1209,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initWeightSliders();
     initThemeToggle();
+    initTooltips();
     loadSavedOffersIntoRows();
 
     if (addButton) {

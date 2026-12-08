@@ -33,8 +33,7 @@
             <!-- Offers section intro -->
             <div class="section-intro">
                 <h2>Your Job Offers</h2>
-                <p class="section-helper">Fill in each offer below. If a job means moving, choose <strong>Yes</strong>
-                    for relocation to indicate whether the company covers relocation.</p>
+                <p class="section-helper">Fill in each offer below.</p>
             </div>
 
             <!-- Stacked horizontal offer rows -->
@@ -77,9 +76,16 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell relocation-cell">
-                            <span class="field-label label-relocation" id="relocation1-label">Relocation
-                                Required?</span>
-                            <div class="radio-options" role="radiogroup" aria-labelledby="relocation1-label">
+                            <div class="label-row">
+                                <span class="field-label label-relocation" id="relocation1-label">Relocation Required?</span>
+                                <span class="tooltip">
+                                    <button type="button" class="tooltip-trigger" aria-label="About Relocation Required"
+                                        aria-describedby="relocation1-tip">?</button>
+                                    <span role="tooltip" id="relocation1-tip" class="tooltip-text" data-tooltip="relocation">Choose "Yes" if this job requires relocation. You can then mark whether the company pays for the move.</span>
+                                </span>
+                            </div>
+                            <div class="radio-options" role="radiogroup" aria-labelledby="relocation1-label"
+                                aria-describedby="relocation1-tip">
                                 <label class="radio-pill">
                                     <input type="radio" class="input-relocation" name="relocation1" value="No" checked>
                                     <span>No</span>
@@ -117,8 +123,15 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
-                            <label for="healthBenefits1">Health Benefits Score (1-10)</label>
-                            <input type="number" id="healthBenefits1" min="1" max="10" placeholder="e.g. 8" required>
+                            <div class="label-row">
+                                <label for="healthBenefits1">Health Benefits <span class="nowrap">(1-10)</span></label>
+                                <span class="tooltip">
+                                    <button type="button" class="tooltip-trigger" aria-label="About Health Benefits"
+                                        aria-describedby="healthBenefits1-tip">?</button>
+                                    <span role="tooltip" id="healthBenefits1-tip" class="tooltip-text" data-tooltip="benefits">Rate this offer's health coverage from 1 (poor) to 10 (excellent). Consider premiums, deductibles, and what's covered.</span>
+                                </span>
+                            </div>
+                            <input type="number" id="healthBenefits1" aria-describedby="healthBenefits1-tip" min="1" max="10" placeholder="e.g. 8" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -171,9 +184,16 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell relocation-cell">
-                            <span class="field-label label-relocation" id="relocation2-label">Relocation
-                                Required?</span>
-                            <div class="radio-options" role="radiogroup" aria-labelledby="relocation2-label">
+                            <div class="label-row">
+                                <span class="field-label label-relocation" id="relocation2-label">Relocation Required?</span>
+                                <span class="tooltip">
+                                    <button type="button" class="tooltip-trigger" aria-label="About Relocation Required"
+                                        aria-describedby="relocation2-tip">?</button>
+                                    <span role="tooltip" id="relocation2-tip" class="tooltip-text" data-tooltip="relocation">Choose Yes if taking this job means moving. A Relocation Coverage option then appears so you can note whether the company pays for the move.</span>
+                                </span>
+                            </div>
+                            <div class="radio-options" role="radiogroup" aria-labelledby="relocation2-label"
+                                aria-describedby="relocation2-tip">
                                 <label class="radio-pill">
                                     <input type="radio" class="input-relocation" name="relocation2" value="No" checked>
                                     <span>No</span>
@@ -211,8 +231,15 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
-                            <label for="healthBenefits2">Health Benefits Score (1-10)</label>
-                            <input type="number" id="healthBenefits2" min="1" max="10" placeholder="e.g. 7" required>
+                            <div class="label-row">
+                                <label for="healthBenefits2">Health Benefits <span class="nowrap">(1-10)</span></label>
+                                <span class="tooltip">
+                                    <button type="button" class="tooltip-trigger" aria-label="About Health Benefits"
+                                        aria-describedby="healthBenefits2-tip">?</button>
+                                    <span role="tooltip" id="healthBenefits2-tip" class="tooltip-text" data-tooltip="benefits">Rate this offer's health coverage from 1 (poor) to 10 (excellent). Consider premiums, deductibles, and what's covered.</span>
+                                </span>
+                            </div>
+                            <input type="number" id="healthBenefits2" aria-describedby="healthBenefits2-tip" min="1" max="10" placeholder="e.g. 7" required>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -342,7 +369,14 @@
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell relocation-cell">
-                    <span class="field-label label-relocation">Relocation Required?</span>
+                    <div class="label-row">
+                        <span class="field-label label-relocation">Relocation Required?</span>
+                        <span class="tooltip">
+                            <!-- IDs and aria-describedby are set per card in createDynamicOfferCard() -->
+                            <button type="button" class="tooltip-trigger" aria-label="About Relocation Required">?</button>
+                            <span role="tooltip" class="tooltip-text" data-tooltip="relocation">Choose Yes if taking this job means moving. A Relocation Coverage option then appears so you can note whether the company pays for the move.</span>
+                        </span>
+                    </div>
                     <div class="radio-options" role="radiogroup">
                         <label class="radio-pill">
                             <input type="radio" class="input-relocation" name="relocation-template" value="No" checked>
@@ -381,7 +415,14 @@
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell">
-                    <label class="label-benefits">Health Benefits Score (1-10)</label>
+                    <div class="label-row">
+                        <label class="label-benefits">Health Benefits <span class="nowrap">(1-10)</span></label>
+                        <span class="tooltip">
+                            <!-- IDs and aria-describedby are set per card in createDynamicOfferCard() -->
+                            <button type="button" class="tooltip-trigger" aria-label="About Health Benefits">?</button>
+                            <span role="tooltip" class="tooltip-text" data-tooltip="benefits">Rate this offer's health coverage from 1 (poor) to 10 (excellent). Consider premiums, deductibles, and what's covered.</span>
+                        </span>
+                    </div>
                     <input type="number" class="input-benefits" min="1" max="10" placeholder="e.g. 9" required>
                     <span class="field-error" aria-live="polite"></span>
                 </div>
