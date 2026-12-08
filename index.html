@@ -5,21 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joffer - The Job Offer Evaluation Tool</title>
+    <meta name="description"
+        content="Compare job offers side by side with custom 1–10 preference weights, relocation coverage, PTO options, and local browser persistence using Joffer by CareerPath Solutions.">
+    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Light.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Dark.svg" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="images/JOET-Icon-Light.svg">
     <link type="text/css" rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
     <header class="app-header">
-        <!-- Brand lockup: the Joffer logo loads from the images folder.
-             Both versions have alt text. CSS shows only the one that matches
-             the theme, and display: none also hides the other from screen readers,
-             so the name is announced once. -->
         <h1 class="brand-lockup">
-            <img class="brand-logo brand-logo-light" src="images/JOET-light.svg"
-                alt="Joffer - The Job Offer Evaluation Tool" width="240" height="70">
-            <img class="brand-logo brand-logo-dark" src="images/JOET-dark.svg"
-                alt="Joffer - The Job Offer Evaluation Tool" width="240" height="70">
+            <img class="brand-logo brand-logo-light" src="images/JOET-career-light.svg"
+                alt="Joffer by CareerPath Solutions" width="240" height="70">
+            <img class="brand-logo brand-logo-dark" src="images/JOET-career-dark.svg"
+                alt="Joffer by CareerPath Solutions" width="240" height="70">
         </h1>
         <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false">
             🌙 Dark Mode
@@ -32,7 +33,8 @@
             <!-- Offers section intro -->
             <div class="section-intro">
                 <h2>Your Job Offers</h2>
-                <p class="section-helper">Fill in each offer below. If a job means moving, choose <strong>Yes</strong> for relocation and enter your net pay after moving costs.</p>
+                <p class="section-helper">Fill in each offer below. If a job means moving, choose <strong>Yes</strong>
+                    for relocation to indicate whether the company covers relocation.</p>
             </div>
 
             <!-- Stacked horizontal offer rows -->
@@ -48,7 +50,7 @@
                                 Salary</span>
                         </div>
                         <button type="button" class="deleteRowBtn" data-offer-id="offer1"
-                            aria-label="Delete Job Offer 1">
+                            aria-label="Delete Job Offer 1" style="display: none;">
                             Delete
                         </button>
                     </div>
@@ -75,7 +77,8 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell relocation-cell">
-                            <span class="field-label label-relocation" id="relocation1-label">Relocation Required?</span>
+                            <span class="field-label label-relocation" id="relocation1-label">Relocation
+                                Required?</span>
                             <div class="radio-options" role="radiogroup" aria-labelledby="relocation1-label">
                                 <label class="radio-pill">
                                     <input type="radio" class="input-relocation" name="relocation1" value="No" checked>
@@ -86,16 +89,26 @@
                                     <span>Yes</span>
                                 </label>
                             </div>
-                            <span class="field-error" aria-hidden="true"></span>
-                        </div>
-                        <div class="field-cell netpay-cell" hidden>
-                            <label for="netPayAfterRelocation1">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation1" class="input-netpay" placeholder="e.g. 119500">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-                        <div class="field-cell">
+                        <div class="field-cell netpay-cell reloc-cover-cell" hidden>
+                            <label for="relocationCovered1" class="label-reloc-cover">Relocation Coverage</label>
+                            <label class="checkbox-pill">
+                                <input type="checkbox" id="relocationCovered1" class="input-reloc-covered">
+                                <span>Company pays relocation</span>
+                            </label>
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell pto-cell">
                             <label for="vacationDays1">Paid Time Off (Days)</label>
-                            <input type="number" id="vacationDays1" min="0" placeholder="e.g. 15" required>
+                            <div class="pto-input-stack">
+                                <input type="number" id="vacationDays1" class="input-vacation"
+                                    data-default-placeholder="e.g. 15" min="0" placeholder="e.g. 15" required>
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" id="unlimitedPto1" class="input-unlimited-pto">
+                                    <span>Unlimited PTO</span>
+                                </label>
+                            </div>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -131,7 +144,7 @@
                                 Salary</span>
                         </div>
                         <button type="button" class="deleteRowBtn" data-offer-id="offer2"
-                            aria-label="Delete Job Offer 2">
+                            aria-label="Delete Job Offer 2" style="display: none;">
                             Delete
                         </button>
                     </div>
@@ -158,7 +171,8 @@
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell relocation-cell">
-                            <span class="field-label label-relocation" id="relocation2-label">Relocation Required?</span>
+                            <span class="field-label label-relocation" id="relocation2-label">Relocation
+                                Required?</span>
                             <div class="radio-options" role="radiogroup" aria-labelledby="relocation2-label">
                                 <label class="radio-pill">
                                     <input type="radio" class="input-relocation" name="relocation2" value="No" checked>
@@ -169,16 +183,26 @@
                                     <span>Yes</span>
                                 </label>
                             </div>
-                            <span class="field-error" aria-hidden="true"></span>
-                        </div>
-                        <div class="field-cell netpay-cell" hidden>
-                            <label for="netPayAfterRelocation2">Net Pay After Relocation ($)</label>
-                            <input type="number" id="netPayAfterRelocation2" class="input-netpay" placeholder="e.g. 89000">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
-                        <div class="field-cell">
+                        <div class="field-cell netpay-cell reloc-cover-cell" hidden>
+                            <label for="relocationCovered2" class="label-reloc-cover">Relocation Coverage</label>
+                            <label class="checkbox-pill">
+                                <input type="checkbox" id="relocationCovered2" class="input-reloc-covered">
+                                <span>Company pays relocation</span>
+                            </label>
+                            <span class="field-error" aria-live="polite"></span>
+                        </div>
+                        <div class="field-cell pto-cell">
                             <label for="vacationDays2">Paid Time Off (Days)</label>
-                            <input type="number" id="vacationDays2" min="0" placeholder="e.g. 20" required>
+                            <div class="pto-input-stack">
+                                <input type="number" id="vacationDays2" class="input-vacation"
+                                    data-default-placeholder="e.g. 20" min="0" placeholder="e.g. 20" required>
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" id="unlimitedPto2" class="input-unlimited-pto">
+                                    <span>Unlimited PTO</span>
+                                </label>
+                            </div>
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -193,7 +217,8 @@
                         </div>
                         <div class="field-cell">
                             <label for="retirementPlan2">Retirement Plan</label>
-                            <input type="text" id="retirementPlan2" class="input-retirement" placeholder="e.g. Roth 401(k)">
+                            <input type="text" id="retirementPlan2" class="input-retirement"
+                                placeholder="e.g. Roth 401(k)">
                             <span class="field-error" aria-live="polite"></span>
                         </div>
                         <div class="field-cell">
@@ -214,7 +239,8 @@
             <!-- Preference Criteria Weights -->
             <section id="preferenceCriteria">
                 <h2>Preference Criteria (Weights 1 - 10)</h2>
-                <p class="section-helper">Tell the tool what matters most to you. Higher weights count more toward each offer's final score.</p>
+                <p class="section-helper">Tell the tool what matters most to you. Higher weights count more toward each
+                    offer's final score.</p>
 
                 <div class="preferred-mode-row">
                     <label for="preferredWorkMode">Preferred Work Mode:</label>
@@ -230,6 +256,7 @@
                         <label for="salaryWeight">Salary Weight:</label>
                         <input type="range" id="salaryWeight" min="1" max="10" value="5">
                         <span id="salaryWeightValue">5 / 10</span>
+                        <small class="field-hint">Uses annual salary with a small adjustment if relocation is required (company-covered vs. self-funded).</small>
                     </div>
 
                     <div class="weight-control">
@@ -253,7 +280,8 @@
             </section>
 
             <!-- Save & Evaluate Actions -->
-            <p class="section-helper actions-helper">Save to keep your offers in this browser, then evaluate to see how they rank side by side.</p>
+            <p class="section-helper actions-helper">Save to keep your offers in this browser, then evaluate to see how
+                they rank side by side.</p>
             <div class="actions">
                 <button type="button" id="saveOfferBtn">Save Offers</button>
                 <button type="submit" id="evaluateBtn">Evaluate Offers</button>
@@ -271,13 +299,13 @@
 
     </main>
 
-    <!-- App Footer: lines up with the header and <main> (same --page-max-width) -->
+    <!-- App Footer -->
     <footer class="app-footer">
         <p class="footer-brand">
             <span class="footer-name">Joffer<span class="footer-dot">.</span></span>
-            The Job Offer Evaluation Tool
+            by CareerPath Solutions
         </p>
-        <p class="footer-copy">&copy; 2026 Joffer. All rights reserved.</p>
+        <p class="footer-copy">&copy; 2026 CareerPath Solutions. All rights reserved.</p>
     </footer>
 
     <!-- Dynamic Offer Row Template -->
@@ -289,7 +317,7 @@
                     <span class="offer-badge badge-saved" style="display: none;">✓ Saved</span>
                     <span class="offer-badge badge-highest-salary" style="display: none;">⭐ Highest Salary</span>
                 </div>
-                <button type="button" class="removeOfferBtn">Delete</button>
+                <button type="button" class="removeOfferBtn" style="display: inline-block;">Delete</button>
             </div>
 
             <div class="offer-row-grid card-grid-row">
@@ -325,16 +353,26 @@
                             <span>Yes</span>
                         </label>
                     </div>
-                    <span class="field-error" aria-hidden="true"></span>
-                </div>
-                <div class="field-cell netpay-cell" hidden>
-                    <label class="label-netpay">Net Pay After Relocation ($)</label>
-                    <input type="number" class="input-netpay" placeholder="e.g. 97250">
                     <span class="field-error" aria-live="polite"></span>
                 </div>
-                <div class="field-cell">
+                <div class="field-cell netpay-cell reloc-cover-cell" hidden>
+                    <label class="label-reloc-cover">Relocation Coverage</label>
+                    <label class="checkbox-pill">
+                        <input type="checkbox" class="input-reloc-covered">
+                        <span>Company pays relocation</span>
+                    </label>
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field-cell pto-cell">
                     <label class="label-vacation">Paid Time Off (Days)</label>
-                    <input type="number" class="input-vacation" min="0" placeholder="e.g. 18" required>
+                    <div class="pto-input-stack">
+                        <input type="number" class="input-vacation" data-default-placeholder="e.g. 18" min="0"
+                            placeholder="e.g. 18" required>
+                        <label class="checkbox-inline">
+                            <input type="checkbox" class="input-unlimited-pto">
+                            <span>Unlimited PTO</span>
+                        </label>
+                    </div>
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell">
@@ -348,12 +386,12 @@
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell">
-                    <label>Retirement Plan</label>
+                    <label class="label-retirement">Retirement Plan</label>
                     <input type="text" class="input-retirement" placeholder="e.g. 403(b)">
                     <span class="field-error" aria-live="polite"></span>
                 </div>
                 <div class="field-cell">
-                    <label>Employer Match (%)</label>
+                    <label class="label-match">Employer Match (%)</label>
                     <input type="text" class="input-match" placeholder="e.g. 3%">
                     <span class="field-error" aria-live="polite"></span>
                 </div>

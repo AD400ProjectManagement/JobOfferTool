@@ -1,7 +1,10 @@
 // Job Offer Evaluation Tool client logic
 
+const RELOCATION_COVERAGE_ADJUSTMENT = 2500;
+
 // Saved Offers Storage
 
+// Retrieve saved offers array from localStorage safely
 function getSavedOffers() {
     try {
         const offers = JSON.parse(
@@ -15,6 +18,7 @@ function getSavedOffers() {
     }
 }
 
+// Persist saved offers array to localStorage safely
 function setSavedOffers(offers) {
     try {
         localStorage.setItem("savedOffers", JSON.stringify(offers));
@@ -27,6 +31,7 @@ function setSavedOffers(offers) {
 
 // Formatting & Input Normalization Helpers
 
+// Escape HTML special characters before interpolating into markup
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => {
         const characters = {
@@ -41,10 +46,19 @@ function escapeHTML(value) {
     });
 }
 
-function formatSalaryCurrency(amount) {
+// Format currency values with optional zero or negative amounts
+function formatSalaryCurrency(amount, { allowNonPositive = false } = {}) {
+    if (amount === "" || amount === null || amount === undefined) {
+        return "Not provided";
+    }
+
     const number = Number(amount);
 
-    if (!Number.isFinite(number) || number <= 0) {
+    if (!Number.isFinite(number)) {
+        return "Not provided";
+    }
+
+    if (!allowNonPositive && number <= 0) {
         return "Not provided";
     }
 
@@ -55,7 +69,12 @@ function formatSalaryCurrency(amount) {
     }).format(number);
 }
 
-function formatPtoDays(days) {
+// Format PTO day counts or Unlimited PTO for display
+function formatPtoDays(days, unlimited = false) {
+    if (unlimited) {
+        return "Unlimited";
+    }
+
     if (days === "" || days === null || days === undefined) {
         return "Not provided";
     }
@@ -63,12 +82,25 @@ function formatPtoDays(days) {
     return `${days} days`;
 }
 
+// Format relocation status and company coverage for display
+function formatRelocationDisplay(relocation, relocationCovered) {
+    if (relocation !== "Yes") {
+        return "No";
+    }
+
+    return relocationCovered
+        ? "Yes (Company pays relocation)"
+        : "Yes (Not company-covered)";
+}
+
+// Trim text or fall back when empty
 function formatTextFallback(value) {
     return value && String(value).trim()
         ? String(value).trim()
         : "Not provided";
 }
 
+// Format health benefits score out of 10
 function formatHealthBenefits(rating) {
     if (rating === "" || rating === null || rating === undefined) {
         return "Not provided";
@@ -83,6 +115,7 @@ function formatHealthBenefits(rating) {
     return `${trimmed} / 10`;
 }
 
+// Normalize numeric input strings and treat blank or N/A entries as empty
 function normalizeNumberInputValue(value) {
     if (value === null || value === undefined) {
         return "";
@@ -97,8 +130,9 @@ function normalizeNumberInputValue(value) {
     return trimmed;
 }
 
-// Relocation Radio Helpers (segmented "No" / "Yes" pills)
+// Relocation Radio & Coverage Helpers
 
+// Read selected relocation option from an offer card
 function getRelocationValue(card) {
     const checked = card
         ? card.querySelector(".input-relocation:checked")
@@ -107,6 +141,7 @@ function getRelocationValue(card) {
     return checked ? checked.value : "No";
 }
 
+// Set relocation radio selection on an offer card
 function setRelocationValue(card, value) {
     if (!card) return;
 
@@ -117,26 +152,98 @@ function setRelocationValue(card, value) {
     });
 }
 
-// Relocation Field Visibility Toggle
+// Locate the relocation coverage checkbox on a fixed or dynamic card
+function getRelocationCoveredCheckbox(card) {
+    if (!card) return null;
 
+    if (card.id === "offer1") {
+        return document.getElementById("relocationCovered1") || card.querySelector(".input-reloc-covered");
+    }
+
+    if (card.id === "offer2") {
+        return document.getElementById("relocationCovered2") || card.querySelector(".input-reloc-covered");
+    }
+
+    return card.querySelector(".input-reloc-covered");
+}
+
+// Show or hide relocation coverage checkbox and clear when hidden
 function toggleRelocationNetPay(card) {
     if (!card) return;
 
-    const netPayCell = card.querySelector(".netpay-cell");
-    const netPayInput = card.querySelector(".input-netpay");
+    const relocCell =
+        card.querySelector(".reloc-cover-cell") ||
+        card.querySelector(".netpay-cell");
+    const coveredCheckbox = getRelocationCoveredCheckbox(card);
+    const legacyNetPayInput = card.querySelector(".input-netpay");
 
-    if (!netPayCell) return;
+    if (!relocCell) return;
 
     const isRelocating = getRelocationValue(card) === "Yes";
-    netPayCell.hidden = !isRelocating;
+    relocCell.hidden = !isRelocating;
 
-    if (!isRelocating && netPayInput) {
-        netPayInput.value = "";
+    if (!isRelocating) {
+        if (coveredCheckbox) {
+            coveredCheckbox.checked = false;
+        }
+        if (legacyNetPayInput) {
+            legacyNetPayInput.value = "";
+        }
     }
 }
 
-// Save Status Banner (data-tone drives the banner color in CSS)
+// Unlimited PTO Helpers
 
+// Locate PTO days input and Unlimited PTO checkbox on a fixed or dynamic card
+function getPtoControls(card) {
+    if (!card) {
+        return { ptoInput: null, unlimitedCheckbox: null };
+    }
+
+    const isFixed = card.id === "offer1" || card.id === "offer2";
+    const number = card.id === "offer1" ? "1" : "2";
+
+    const ptoInput = isFixed
+        ? (document.getElementById(`vacationDays${number}`) || card.querySelector(".input-vacation"))
+        : card.querySelector(".input-vacation");
+
+    const unlimitedCheckbox = isFixed
+        ? (document.getElementById(`unlimitedPto${number}`) || card.querySelector(".input-unlimited-pto"))
+        : card.querySelector(".input-unlimited-pto");
+
+    return { ptoInput, unlimitedCheckbox };
+}
+
+// Disable/clear numeric PTO days when Unlimited PTO is checked
+function toggleUnlimitedPto(card) {
+    if (!card) return;
+
+    const { ptoInput, unlimitedCheckbox } = getPtoControls(card);
+    if (!ptoInput) return;
+
+    const isUnlimited = Boolean(unlimitedCheckbox && unlimitedCheckbox.checked);
+
+    ptoInput.disabled = isUnlimited;
+
+    if (isUnlimited) {
+        ptoInput.value = "";
+        ptoInput.placeholder = "Unlimited";
+        ptoInput.classList.remove("field-invalid");
+        ptoInput.removeAttribute("aria-invalid");
+
+        const container = ptoInput.closest(".field-cell") || ptoInput.parentElement;
+        const errorEl = container ? container.querySelector(".field-error") : null;
+        if (errorEl) {
+            errorEl.textContent = "";
+        }
+    } else {
+        ptoInput.placeholder = ptoInput.dataset.defaultPlaceholder || "e.g. 15";
+    }
+}
+
+// Save Status Banner
+
+// Update status banner text and tone attribute
 function setSaveStatus(message, tone = "info") {
     const status = document.getElementById("saveStatus");
 
@@ -148,6 +255,7 @@ function setSaveStatus(message, tone = "info") {
 
 // Offer Extraction & Aggregation
 
+// Extract normalized offer values from a fixed or dynamic offer card
 function getOfferFromCard(card) {
     const isFixedOffer =
         card.id === "offer1" || card.id === "offer2";
@@ -163,6 +271,10 @@ function getOfferFromCard(card) {
     const offerId = card.dataset.offerId || card.id;
     const number = card.id === "offer1" ? "1" : "2";
     const relocation = getRelocationValue(card);
+    const coveredCheckbox = getRelocationCoveredCheckbox(card);
+    const relocationCovered = relocation === "Yes" && Boolean(coveredCheckbox && coveredCheckbox.checked);
+    const { unlimitedCheckbox } = getPtoControls(card);
+    const unlimitedPto = Boolean(unlimitedCheckbox && unlimitedCheckbox.checked);
 
     return {
         id: offerId,
@@ -181,24 +293,20 @@ function getOfferFromCard(card) {
             )
         ),
         relocation,
-        netPay: relocation === "Yes"
-            ? normalizeNumberInputValue(
-                getValue(
-                    `netPayAfterRelocation${number}`,
-                    ".input-netpay"
-                )
-            )
-            : "",
+        relocationCovered,
         workMode: getValue(
             `workMode${number}`,
             ".input-workmode"
         ),
-        vacationDays: normalizeNumberInputValue(
-            getValue(
-                `vacationDays${number}`,
-                ".input-vacation"
-            )
-        ),
+        unlimitedPto,
+        vacationDays: unlimitedPto
+            ? ""
+            : normalizeNumberInputValue(
+                getValue(
+                    `vacationDays${number}`,
+                    ".input-vacation"
+                )
+            ),
         healthBenefits: normalizeNumberInputValue(
             getValue(
                 `healthBenefits${number}`,
@@ -216,6 +324,7 @@ function getOfferFromCard(card) {
     };
 }
 
+// Collect all non-empty offer rows currently in the form
 function getCurrentFormOffers() {
     const cards = document.querySelectorAll(
         ".offersContainer .offerCard"
@@ -228,7 +337,12 @@ function getCurrentFormOffers() {
 
 // Form Validation
 
+// Validate a required or bounded field and update inline error state
 function validateRequiredField(field) {
+    if (field.disabled) {
+        return true;
+    }
+
     const container = field.closest(".field-cell") || field.parentElement;
     const errorMessage = container
         ? container.querySelector(".field-error")
@@ -238,7 +352,7 @@ function validateRequiredField(field) {
         : null;
 
     const fieldName = label
-        ? label.textContent.trim().replace(/:$/, "")
+        ? label.textContent.trim().replace(/:$/, "").replace(/\s*\*$/, "")
         : "This field";
 
     let message = "";
@@ -274,6 +388,7 @@ function validateRequiredField(field) {
     return true;
 }
 
+// Validate required fields across all offer cards that have a company name
 function validateFilledOffers() {
     const cards = document.querySelectorAll(
         ".offersContainer .offerCard"
@@ -292,7 +407,7 @@ function validateFilledOffers() {
         hasOffer = true;
 
         const requiredFields = card.querySelectorAll(
-            "input[required], select[required]"
+            "input[required]:not(:disabled), select[required]:not(:disabled)"
         );
 
         requiredFields.forEach(field => {
@@ -311,6 +426,7 @@ function validateFilledOffers() {
 
 // Populating & Resetting Offer Rows
 
+// Populate inputs, relocation coverage, and Unlimited PTO state on a card
 function fillOfferCard(card, offer) {
     const isFixed = card.id === "offer1" || card.id === "offer2";
     const number = card.id === "offer1" ? "1" : "2";
@@ -319,9 +435,8 @@ function fillOfferCard(card, offer) {
         [`companyName${number}`, ".input-company", offer.companyName],
         [`jobTitle${number}`, ".input-title", offer.jobTitle],
         [`salary${number}`, ".input-salary", normalizeNumberInputValue(offer.salary)],
-        [`netPayAfterRelocation${number}`, ".input-netpay", normalizeNumberInputValue(offer.netPay)],
-        [`workMode${number}`, ".input-workmode", offer.workMode],
         [`vacationDays${number}`, ".input-vacation", normalizeNumberInputValue(offer.vacationDays)],
+        [`workMode${number}`, ".input-workmode", offer.workMode],
         [`healthBenefits${number}`, ".input-benefits", normalizeNumberInputValue(offer.healthBenefits)],
         [`retirementPlan${number}`, ".input-retirement", offer.retirementPlan],
         [`employerMatch${number}`, ".input-match", offer.employerMatch]
@@ -339,16 +454,31 @@ function fillOfferCard(card, offer) {
 
     setRelocationValue(card, offer.relocation);
     toggleRelocationNetPay(card);
+
+    const coveredCheckbox = getRelocationCoveredCheckbox(card);
+    if (coveredCheckbox) {
+        coveredCheckbox.checked = offer.relocation === "Yes" && Boolean(offer.relocationCovered);
+    }
+
+    const { unlimitedCheckbox } = getPtoControls(card);
+    if (unlimitedCheckbox) {
+        unlimitedCheckbox.checked = Boolean(offer.unlimitedPto);
+    }
+    toggleUnlimitedPto(card);
 }
 
+// Reset inputs and validation errors on a fixed offer row
 function clearFixedOfferCard(card) {
     card.querySelectorAll("input, select").forEach(field => {
         if (field.classList.contains("input-relocation")) {
             field.checked = field.value === "No";
+        } else if (field.type === "checkbox") {
+            field.checked = false;
         } else {
             field.value = "";
         }
 
+        field.disabled = false;
         field.classList.remove("field-invalid");
         field.removeAttribute("aria-invalid");
     });
@@ -358,8 +488,10 @@ function clearFixedOfferCard(card) {
     });
 
     toggleRelocationNetPay(card);
+    toggleUnlimitedPto(card);
 }
 
+// Restore saved offers into fixed and dynamic rows on startup
 function loadSavedOffersIntoRows() {
     const savedOffers = getSavedOffers();
 
@@ -376,6 +508,7 @@ function loadSavedOffersIntoRows() {
             fillOfferCard(card, offer);
         } else {
             toggleRelocationNetPay(card);
+            toggleUnlimitedPto(card);
         }
     });
 
@@ -397,6 +530,7 @@ function loadSavedOffersIntoRows() {
 
 let dynamicOfferCount = 0;
 
+// Generate the next unique dynamic offer ID above existing saved or DOM IDs
 function getNextDynamicOfferId() {
     const savedOffers = getSavedOffers();
 
@@ -429,6 +563,7 @@ function getNextDynamicOfferId() {
     return `dynamicOffer${dynamicOfferCount}`;
 }
 
+// Update visible offer titles and delete button aria-labels in DOM order
 function renumberOfferCards() {
     const cards = document.querySelectorAll(
         ".offersContainer .offerCard"
@@ -449,6 +584,7 @@ function renumberOfferCards() {
     });
 }
 
+// Clone #offerTemplate into a new offer row with unique IDs and radio group names
 function createDynamicOfferCard(offer = null) {
     const template = document.getElementById("offerTemplate");
     const container = document.querySelector(".offersContainer");
@@ -468,10 +604,13 @@ function createDynamicOfferCard(offer = null) {
         [".input-company", ".label-company", "company"],
         [".input-title", ".label-title", "title"],
         [".input-salary", ".label-salary", "salary"],
-        [".input-netpay", ".label-netpay", "netpay"],
+        [".input-reloc-covered", ".label-reloc-cover", "reloc-covered"],
         [".input-workmode", ".label-workmode", "workmode"],
         [".input-vacation", ".label-vacation", "vacation"],
-        [".input-benefits", ".label-benefits", "benefits"]
+        [".input-unlimited-pto", ".label-unlimited-pto", "unlimited-pto"],
+        [".input-benefits", ".label-benefits", "benefits"],
+        [".input-retirement", ".label-retirement", "retirement"],
+        [".input-match", ".label-match", "match"]
     ];
 
     fields.forEach(([inputSelector, labelSelector, suffix]) => {
@@ -484,18 +623,6 @@ function createDynamicOfferCard(offer = null) {
 
         input.id = fieldId;
         label.htmlFor = fieldId;
-    });
-
-    [".input-retirement", ".input-match"].forEach((selector, index) => {
-        const input = card.querySelector(selector);
-        const label = input ? input.previousElementSibling : null;
-
-        if (input && label && label.tagName === "LABEL") {
-            const fieldId = `${offerId}-${index === 0 ? "retirement" : "match"}`;
-
-            input.id = fieldId;
-            label.htmlFor = fieldId;
-        }
     });
 
     // Give each cloned card its own radio group so "Yes"/"No" stay independent
@@ -522,6 +649,7 @@ function createDynamicOfferCard(offer = null) {
         fillOfferCard(card, offer);
     } else {
         toggleRelocationNetPay(card);
+        toggleUnlimitedPto(card);
     }
 
     syncOfferRowBadges();
@@ -529,8 +657,47 @@ function createDynamicOfferCard(offer = null) {
     return card;
 }
 
-// Inline Saved & Highest-Salary Badges (shown on all rows matching highest salary)
+// Inline Saved, Highest-Salary & Delete Action Visibility
 
+// Check whether any field input on an offer card has user-entered or toggled data
+function hasAnyOfferInput(card) {
+    if (!card) return false;
+
+    const hasTextOrSelectValue = Array.from(
+        card.querySelectorAll("input[type='text'], input[type='number'], select")
+    ).some(field => String(field.value ?? "").trim() !== "");
+
+    if (hasTextOrSelectValue) {
+        return true;
+    }
+
+    const hasCheckedToggle = Array.from(
+        card.querySelectorAll("input[type='checkbox']")
+    ).some(checkbox => checkbox.checked);
+
+    if (hasCheckedToggle) {
+        return true;
+    }
+
+    return getRelocationValue(card) === "Yes";
+}
+
+// Show delete button whenever any field input on the card has content, regardless of saving
+function syncDeleteButtons() {
+    const cards = Array.from(
+        document.querySelectorAll(".offersContainer .offerCard")
+    );
+
+    cards.forEach(card => {
+        const deleteBtn = card.querySelector(".deleteRowBtn, .removeOfferBtn");
+
+        if (deleteBtn) {
+            deleteBtn.style.display = hasAnyOfferInput(card) ? "inline-block" : "none";
+        }
+    });
+}
+
+// Sync saved badges, highest-salary badges, and delete button visibility
 function syncOfferRowBadges() {
     const savedIds = new Set(getSavedOffers().map(offer => offer.id));
     const cards = Array.from(
@@ -569,10 +736,13 @@ function syncOfferRowBadges() {
                     : "none";
         }
     });
+
+    syncDeleteButtons();
 }
 
 // Save & Delete Row Actions
 
+// Remove a saved offer from storage and clear fixed or remove dynamic card
 function deleteOfferRow(offerId, card) {
     const nextCard = card
         ? card.nextElementSibling || card.previousElementSibling
@@ -608,6 +778,7 @@ function deleteOfferRow(offerId, card) {
     }
 }
 
+// Validate filled offer rows and persist them into localStorage
 function saveCurrentOffers() {
     const status = document.getElementById("saveStatus");
 
@@ -655,6 +826,7 @@ function saveCurrentOffers() {
 
 // Weighted Scoring & Evaluation Report (relative to highest value in current offers)
 
+// Score work mode match against the user's preferred work mode
 function getWorkModeScore(offerWorkMode, preferredWorkMode) {
     if (!offerWorkMode) {
         return 5;
@@ -671,6 +843,7 @@ function getWorkModeScore(offerWorkMode, preferredWorkMode) {
     return 4;
 }
 
+// Normalize metrics relative to active offers and calculate 0-10 weighted scores
 function runOfferEvaluation({ shouldScroll = false } = {}) {
     const offers = getCurrentFormOffers();
     const status = document.getElementById("saveStatus");
@@ -700,10 +873,21 @@ function runOfferEvaluation({ shouldScroll = false } = {}) {
 
     const parsed = offers.map(offer => {
         const rawSalary = Number(offer.salary);
-        const salary = Number.isFinite(rawSalary) && rawSalary > 0 ? rawSalary : 0;
+        const baseSalary = Number.isFinite(rawSalary) && rawSalary > 0 ? rawSalary : 0;
 
+        // Keep annual base salary intact; apply a modest adjustment when relocation is required
+        let effectivePay = baseSalary;
+        if (offer.relocation === "Yes") {
+            effectivePay = offer.relocationCovered
+                ? baseSalary + RELOCATION_COVERAGE_ADJUSTMENT
+                : Math.max(0, baseSalary - RELOCATION_COVERAGE_ADJUSTMENT);
+        }
+
+        const unlimitedPto = Boolean(offer.unlimitedPto);
         const rawVacation = Number(offer.vacationDays);
-        const vacation = Number.isFinite(rawVacation) && rawVacation >= 0 ? rawVacation : 0;
+        const vacation = unlimitedPto
+            ? null
+            : (Number.isFinite(rawVacation) && rawVacation >= 0 ? rawVacation : 0);
 
         const rawHealth = Number(offer.healthBenefits);
         const health = Number.isFinite(rawHealth) && rawHealth > 0 ? rawHealth : 5;
@@ -723,20 +907,31 @@ function runOfferEvaluation({ shouldScroll = false } = {}) {
 
         return {
             offer,
-            salary,
+            effectivePay,
+            unlimitedPto,
             vacation,
             workModeScore,
             rawBenefits
         };
     });
 
-    const maxSalary = Math.max(...parsed.map(item => item.salary));
-    const maxVacation = Math.max(...parsed.map(item => item.vacation));
+    const minPay = Math.min(0, ...parsed.map(item => item.effectivePay));
+    const maxPay = Math.max(...parsed.map(item => item.effectivePay));
+    const paySpan = maxPay - minPay;
+
+    const finiteVacations = parsed
+        .filter(item => !item.unlimitedPto)
+        .map(item => item.vacation);
+    const maxVacation = finiteVacations.length > 0 ? Math.max(...finiteVacations) : 0;
     const maxBenefits = Math.max(...parsed.map(item => item.rawBenefits));
 
     const evaluatedOffers = parsed.map(item => {
-        const salaryScore = maxSalary > 0 ? (item.salary / maxSalary) * 10 : 0;
-        const vacationScore = maxVacation > 0 ? (item.vacation / maxVacation) * 10 : 10;
+        const salaryScore = paySpan > 0
+            ? ((item.effectivePay - minPay) / paySpan) * 10
+            : (item.effectivePay > 0 ? 10 : 0);
+        const vacationScore = item.unlimitedPto
+            ? 10
+            : (maxVacation > 0 ? (item.vacation / maxVacation) * 10 : 10);
         const benefitsScore = maxBenefits > 0 ? (item.rawBenefits / maxBenefits) * 10 : 0;
 
         const weightedTotal =
@@ -758,6 +953,7 @@ function runOfferEvaluation({ shouldScroll = false } = {}) {
     renderEvaluationReport(evaluatedOffers, shouldScroll);
 }
 
+// Render comparison report cards, top/tie badges, and offer breakdown
 function renderEvaluationReport(offers, shouldScroll = false) {
     const report = document.getElementById("comparisonReport");
     const table = document.getElementById("tableContainer");
@@ -826,17 +1022,12 @@ function renderEvaluationReport(offers, shouldScroll = false) {
 
                         <div class="report-metric-row">
                             <span class="report-metric-label">Relocation:</span>
-                            <span>${escapeHTML(offer.relocation || "No")}</span>
+                            <span>${escapeHTML(formatRelocationDisplay(offer.relocation, offer.relocationCovered))}</span>
                         </div>
 
                         <div class="report-metric-row">
-                            <span class="report-metric-label">Net Pay After Relocation:</span>
-                            <span>${formatSalaryCurrency(offer.netPay)}</span>
-                        </div>
-
-                        <div class="report-metric-row">
-                            <span class="report-metric-label">PTO Days:</span>
-                            <span>${formatPtoDays(offer.vacationDays)}</span>
+                            <span class="report-metric-label">PTO:</span>
+                            <span>${escapeHTML(formatPtoDays(offer.vacationDays, offer.unlimitedPto))}</span>
                         </div>
 
                         <div class="report-metric-row">
@@ -870,6 +1061,7 @@ function renderEvaluationReport(offers, shouldScroll = false) {
 
 // Theme & Weight Slider Controls
 
+// Initialize light/dark theme toggle from saved preference or system setting
 function initThemeToggle() {
     const button = document.getElementById("themeToggleBtn");
 
@@ -885,6 +1077,7 @@ function initThemeToggle() {
         savedTheme === "dark" ||
         (!savedTheme && prefersDark);
 
+    // Sync button label and aria-pressed state with current theme class
     function updateThemeButton() {
         const isDark = document.body.classList.contains("dark-mode");
 
@@ -914,6 +1107,7 @@ function initThemeToggle() {
     });
 }
 
+// Sync 1-10 weight slider readouts live as values change
 function initWeightSliders() {
     const sliderIds = [
         "salaryWeight",
@@ -928,6 +1122,7 @@ function initWeightSliders() {
 
         if (!slider || !display) return;
 
+        // Reflect current slider value in its adjacent readout element
         function updateDisplay() {
             display.textContent = `${slider.value} / 10`;
         }
@@ -940,10 +1135,10 @@ function initWeightSliders() {
 
 // Initialization & Event Listeners
 
+// Wire form controls, dynamic rows, validation, and evaluation once DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("evaluationForm");
     const saveButton = document.getElementById("saveOfferBtn");
-    const evaluateButton = document.getElementById("evaluateBtn");
     const addButton = document.getElementById("addOfferBtn");
     const offersContainer = document.querySelector(".offersContainer");
     const saveStatus = document.getElementById("saveStatus");
@@ -990,27 +1185,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    if (evaluateButton) {
-        evaluateButton.addEventListener("click", event => {
-            event.preventDefault();
-
-            const currentOffers = getCurrentFormOffers();
-
-            if (
-                currentOffers.length > 0 &&
-                !validateFilledOffers()
-            ) {
-                if (saveStatus) {
-                    setSaveStatus("Please fix the highlighted fields before evaluating.", "error");
-                }
-
-                return;
-            }
-
-            runOfferEvaluation({ shouldScroll: true });
-        });
-    }
-
     if (form) {
         form.addEventListener("submit", event => {
             event.preventDefault();
@@ -1036,7 +1210,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (
                 field.matches(
-                    "input[required], select[required]"
+                    "input[required]:not(:disabled), select[required]:not(:disabled)"
                 )
             ) {
                 validateRequiredField(field);
@@ -1052,9 +1226,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 toggleRelocationNetPay(field.closest(".offerCard"));
             }
 
+            if (field.classList.contains("input-unlimited-pto")) {
+                toggleUnlimitedPto(field.closest(".offerCard"));
+            }
+
             if (
                 field.matches(
-                    "input[required], select[required]"
+                    "input[required]:not(:disabled), select[required]:not(:disabled)"
                 )
             ) {
                 validateRequiredField(field);

@@ -1,96 +1,79 @@
-/* Design Tokens & Theme Variables */
-
+/* Light theme tokens: light grays/whites for surfaces, dark slate text, deep blue primary accents, and warm amber/orange highlights */
 :root {
-    /* Page & Card Surfaces */
-    --bg-main: #f4f6f9;
-    /* Page background */
-    --surface-card: #ffffff;
-    /* Offer rows, inputs, and section panels */
-    --surface-card-alt: #fff8f2;
-    /* Top recommendation highlight card */
-    --surface-subtle: #f8fafc;
-    
-    /* Standard evaluation report cards */
-
-    /* Typography & Borders */
-    --text-main: #222222;
-    /* Headings, body text, and input values */
-    --text-muted: #666666;
-    /* Field labels, subtitles, and status text */
-    --border-main: #cbd5e0;
-    /* Card, input, and panel borders */
-    --border-row: #edf2f7;
-    /* Subtle row and header dividers */
-
-    /* Primary Interactive Accents (Buttons, Focus Rings, Sliders) */
-    --color-blue-accent: #0088ff;
-    --border-blue-frame: #4084c0;
-    --blue-hover: #006ce6;
-
-    /* Winner & Recommendation Highlights */
-    --color-orange-accent: #ff7700;
-    --border-orange-frame: #c07c40;
-
-    /* Row Status Badges */
-    --badge-saved-bg: #dcfce7;
-    --badge-saved-text: #166534;
-    --badge-saved-border: #86efac;
-    --badge-salary-bg: #fef3c7;
-    --badge-salary-text: #92400e;
-    --badge-salary-border: #fcd34d;
-
-    /* Brand palette extras (Carbon Black, Grey, White, Harvest Orange,
-       Golden Chestnut, Steel Blue, Brilliant Azure) */
-    --brand-carbon: #222222;
-    --brand-grey: #7d7d7d;
-
-    /* Shared page width: header, <main>, and footer all use this so they line up */
-    --page-max-width: 900px;
-    --steel-blue-text: #2f6fa8;
-    /* Steel Blue darkened for readable text on white */
-
-    /* Relocation radio pills */
-    --pill-track: #eef1f5;
-    --pill-text: #444444;
-    --pill-active-bg: #ff7700;
-    --pill-active-text: #222222;
-
-    /* #saveStatus banner tones */
-    --status-info-bg: #e8f1fa;
-    --status-info-text: #245c8f;
-    --status-info-border: #4084c0;
-    --status-success-bg: #e7f6ec;
-    --status-success-text: #1e6b3a;
-    --status-success-border: #34a853;
-    --status-error-bg: #fdecec;
-    --status-error-text: #b3261e;
-    --status-error-border: #dc2626;
+    --bg-main: #f4f6f9;              /* Main page backdrop behind containers */
+    --surface-card: #ffffff;         /* Primary card, form input, and report container fill */
+    --surface-card-alt: #fff8f2;     /* Warm tint fill used on the winning comparison card */
+    --surface-subtle: #f8fafc;       /* Subtle card/panel surface (e.g., report cards, theme button hover) */
+    --text-main: #1f2428;            /* Primary body, heading, and label ink */
+    --text-muted: #525860;           /* Secondary labels, helper/metric labels, and footer copy */
+    --border-main: #b8c4d0;          /* Standard outer borders on cards, inputs, headers, and footers */
+    --border-row: #e2e8f0;           /* Light divider lines inside cards, headers, and metric rows */
+    --color-blue-accent: #005bb5;    /* Primary interactive blue (action buttons, slider values, add-offer text, score badge) */
+    --border-blue-frame: #2b6cb0;    /* Left accent border on offer rows, dashed add-offer border, and info/tied borders */
+    --blue-hover: #004488;           /* Darker blue fill when hovering primary buttons */
+    --color-orange-accent: #c85a00;  /* Warm orange accent (footer dot) */
+    --border-orange-frame: #9c4700;  /* Orange border on winning report cards and winner badges */
+    --page-max-width: 900px;           /* Max content width for header, main, and footer */
+    --badge-saved-bg: #dcfce7;       /* Soft green fill for the "✓ Saved" row badge */
+    --badge-saved-text: #14532d;     /* Dark green text for the "✓ Saved" row badge */
+    --badge-saved-border: #4ade80;   /* Green border for the "✓ Saved" row badge */
+    --badge-salary-bg: #fef3c7;      /* Soft amber fill for the "⭐ Highest Salary" row badge */
+    --badge-salary-text: #78350f;    /* Dark brown text for the "⭐ Highest Salary" row badge */
+    --badge-salary-border: #f59e0b;  /* Amber border for the "⭐ Highest Salary" row badge */
+    --pill-track: #e9edf2;           /* Track background behind the No/Yes relocation radio pills */
+    --pill-text: #2d3339;            /* Unselected label text inside relocation pills */
+    --pill-active-bg: #ff7700;       /* Bright orange fill for the selected relocation pill and winner/top score badges */
+    --pill-active-text: #141414;     /* Near-black ink on bright orange active pills and badges */
+    --status-info-bg: #e6f0fa;       /* Light blue fill for helper callouts, info status, and tied badges */
+    --status-info-text: #164675;     /* Deep blue text for helper callouts, info status, and tied badges */
+    --status-info-border: #2b6cb0;   /* Blue border for helper callouts and info status */
+    --status-success-bg: #e3f5ea;    /* Soft green fill when #saveStatus has tone="success" */
+    --status-success-text: #14532d;  /* Dark green text when #saveStatus has tone="success" */
+    --status-success-border: #15803d;/* Green border when #saveStatus has tone="success" */
+    --status-error-bg: #fde8e8;      /* Soft red fill when #saveStatus has tone="error" */
+    --status-error-text: #991b1b;    /* Dark red text when #saveStatus has tone="error" */
+    --status-error-border: #b91c1c;  /* Red border when #saveStatus has tone="error" */
 }
 
+/* Dark theme token overrides: dark charcoal surfaces, light text, and brightened blue/orange accents for contrast */
 body.dark-mode {
-    --bg-main: #222222;
-    --surface-card: #2c2c2c;
-    --surface-card-alt: #33271d;
-    --surface-subtle: #262626;
-    --text-main: #f5f5f5;
-    --text-muted: #b8b8b8;
-    --border-main: #444444;
-    --border-row: #383838;
-    --color-blue-accent: #0088ff;
-    --blue-hover: #1a94ff;
-    --steel-blue-text: #5fa8ff;
-
-    --badge-saved-bg: #14532d;
-    --badge-saved-text: #86efac;
-    --badge-saved-border: #166534;
-    --badge-salary-bg: #451a03;
-    --badge-salary-text: #fde68a;
-    --badge-salary-border: #92400e;
+    --bg-main: #1c1d1f;              /* Dark charcoal page backdrop */
+    --surface-card: #26282b;         /* Dark card and panel surface */
+    --surface-card-alt: #33261b;     /* Deep warm brown tint for the winning comparison card */
+    --surface-subtle: #202225;       /* Recessed dark surface for inputs, report cards, and hover states */
+    --text-main: #f5f7fa;            /* Crisp off-white primary text */
+    --text-muted: #c2c8d0;           /* Muted light-gray secondary text */
+    --border-main: #4a5058;          /* Medium-dark border for cards and inputs */
+    --border-row: #36393f;           /* Subtle divider line between rows/metrics */
+    --color-blue-accent: #66b2ff;    /* Lighter sky-blue accent for dark backgrounds */
+    --border-blue-frame: #4084c0;    /* Mid-blue border for offer rows, info boxes, and tied badges */
+    --blue-hover: #8cc4ff;           /* Brighter blue fill on button hover */
+    --color-orange-accent: #ff851b;  /* Brighter orange accent (footer dot) */
+    --border-orange-frame: #d96b00;  /* Warm orange border on winning cards and winner badges */
+    --badge-saved-bg: #133b23;       /* Deep forest green fill for "✓ Saved" badge */
+    --badge-saved-text: #a7f3c0;     /* Pale mint text for "✓ Saved" badge */
+    --badge-saved-border: #22c55e;   /* Bright green border for "✓ Saved" badge */
+    --badge-salary-bg: #3d2408;      /* Deep amber-brown fill for "⭐ Highest Salary" badge */
+    --badge-salary-text: #fde68a;    /* Warm pale yellow text for "⭐ Highest Salary" badge */
+    --badge-salary-border: #d97706;  /* Amber border for "⭐ Highest Salary" badge */
+    --pill-track: #1b1d20;           /* Dark track behind No/Yes relocation pills */
+    --pill-text: #e2e6ec;            /* Light text on unselected relocation pills */
+    --pill-active-bg: #ff7700;       /* Keeps bright orange active pill fill */
+    --pill-active-text: #141414;     /* Keeps dark ink on bright orange active pills */
+    --status-info-bg: #1a2b3c;       /* Dark navy fill for helper banners, info status, and tied badges */
+    --status-info-text: #b8dcff;     /* Light ice-blue text for info/helper/tied elements */
+    --status-info-border: #4084c0;   /* Blue border for info/helper boxes */
+    --status-success-bg: #143020;    /* Dark green fill for success status */
+    --status-success-text: #a7f3c0;  /* Light mint text for success status */
+    --status-success-border: #22c55e;/* Green border for success status */
+    --status-error-bg: #3a1b1d;      /* Deep crimson fill for error status */
+    --status-error-text: #fecaca;    /* Soft rose text for error status */
+    --status-error-border: #f87171;  /* Coral-red border for error status */
 }
 
-/* Base & Layout Shell */
-
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -101,69 +84,7 @@ body {
     background-color: var(--bg-main);
     color: var(--text-main);
     padding: 1.25rem;
-    line-height: 1.4;
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-/* App Header (top navbar): brand lockup on the left, theme toggle on the right */
-
-.app-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    max-width: var(--page-max-width);
-    margin: 0 auto 1.25rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--border-main);
-}
-
-/* Brand lockup: the <h1> holds the logo images */
-.brand-lockup {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    line-height: 0;
-    /* stops extra space under the image */
-}
-
-.brand-logo {
-    display: block;
-    width: 240px;
-    height: auto;
-    /* keeps the logo's proportions, so it never stretches */
-}
-
-/* Show the light logo by default; the dark-mode override at the
-   bottom of this file swaps to the dark one */
-.brand-logo-dark {
-    display: none;
-}
-
-/* Hides text visually but keeps it readable by screen readers */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-#themeToggleBtn {
-    background-color: var(--surface-card);
-    color: var(--text-main);
-    border: 1px solid var(--border-main);
-    padding: 0.4rem 0.8rem;
-    font-size: 0.85rem;
-    white-space: nowrap;
-}
-
-#themeToggleBtn:hover {
-    background-color: var(--surface-subtle);
+    line-height: 1.45;
 }
 
 main {
@@ -186,7 +107,79 @@ h3 {
     color: var(--text-main);
 }
 
-/* Surfaces & Stacked Offer Rows */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    max-width: var(--page-max-width);
+    margin: 0 auto 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-main);
+}
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    line-height: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 240px;
+    height: auto;
+}
+
+/* Swap light/dark brand lockups when dark mode is active */
+.brand-logo-dark {
+    display: none;
+}
+
+body.dark-mode .brand-logo-light {
+    display: none;
+}
+
+body.dark-mode .brand-logo-dark {
+    display: block;
+}
+
+#themeToggleBtn {
+    background-color: var(--surface-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+#themeToggleBtn:hover {
+    background-color: var(--surface-subtle);
+}
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    max-width: var(--page-max-width);
+    margin: 2rem auto 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-main);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.footer-name {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-right: 0.3rem;
+}
+
+.footer-dot {
+    color: var(--color-orange-accent);
+}
 
 #preferenceCriteria,
 #comparisonReport {
@@ -208,7 +201,6 @@ h3 {
     background-color: var(--surface-card);
     border: 1px solid var(--border-main);
     border-left: 4px solid var(--border-blue-frame);
-    /* Steel Blue left accent, matching the "offer" card in the logo */
     border-radius: 8px;
     padding: 0.85rem 1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -234,9 +226,9 @@ h3 {
 }
 
 .offer-badge {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    padding: 0.18rem 0.5rem;
+    padding: 0.2rem 0.55rem;
     border-radius: 999px;
     line-height: 1.2;
 }
@@ -255,30 +247,30 @@ h3 {
 
 .removeOfferBtn,
 .deleteRowBtn {
-    background: transparent;
-    border: 1px solid transparent;
-    color: #dc2626;
+    background: rgba(185, 28, 28, 0.06);
+    border: 1px solid rgba(185, 28, 28, 0.35);
+    color: #b91c1c;
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
-    padding: 0.25rem 0.55rem;
+    padding: 0.25rem 0.6rem;
     border-radius: 5px;
+    transition: transform 0.12s ease;
 }
 
 .removeOfferBtn:hover,
 .deleteRowBtn:hover {
-    background: rgba(220, 38, 38, 0.08);
-    border-color: rgba(220, 38, 38, 0.25);
+    background: rgba(185, 28, 28, 0.14);
+    border-color: #b91c1c;
     box-shadow: none;
     transform: none;
 }
 
-/* Compact Horizontal Row Grid */
-
+/* 5-column desktop grid for each job offer row */
 .offer-row-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.55rem 0.7rem;
+    gap: 0 0.7rem;
     align-items: start;
 }
 
@@ -292,7 +284,9 @@ h3 {
     display: none;
 }
 
-.field-cell.netpay-cell:not([hidden]) {
+/* Subtle slide-in when conditional relocation coverage is revealed */
+.field-cell.netpay-cell:not([hidden]),
+.field-cell.reloc-cover-cell:not([hidden]) {
     animation: fadeSlideIn 0.18s ease-out;
 }
 
@@ -308,13 +302,13 @@ h3 {
     }
 }
 
-.field-cell > label,
-.field-cell > .field-label {
-    font-size: 0.74rem;
+.field-cell>label,
+.field-cell>.field-label {
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-muted);
     margin-bottom: 0.2rem;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
 input[type="text"],
@@ -330,91 +324,88 @@ select {
     min-height: 32px;
 }
 
-input:focus,
-select:focus {
-    outline: none;
-    border-color: var(--color-blue-accent);
-    box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.16);
+.input-vacation:disabled {
+    opacity: 0.65;
+    background-color: var(--surface-subtle);
+    cursor: not-allowed;
 }
 
-/* Section Intros & Helper Text */
-
-.section-intro {
-    margin-bottom: 0.75rem;
-}
-
-.section-intro h2 {
-    margin-bottom: 0.2rem;
-}
-
-/* Helper text sits in a rounded, filled blue callout */
-.section-helper {
-    font-size: 0.88rem;
-    color: var(--status-info-text);
-    line-height: 1.5;
-    background-color: var(--status-info-bg);
-    border: 1px solid rgba(64, 132, 192, 0.35);
-    border-radius: 8px;
-    padding: 0.65rem 0.9rem;
-    margin-bottom: 0.85rem;
-}
-
-.section-helper strong {
-    color: inherit;
-}
-
-.actions-helper {
-    margin: 0.25rem 0 0.75rem;
-}
-
-/* Paired-Field Alignment (.card-grid-row)
-   Each cell spans three shared rows (label / control / error) through
-   subgrid, so a label that wraps to two lines or an inline error message
-   no longer pushes the neighboring inputs out of line. */
-
-.card-grid-row {
-    row-gap: 0;
-}
-
+/* Keep labels, controls, and error messages aligned across grid tracks via subgrid */
 @supports (grid-template-rows: subgrid) {
-    .card-grid-row > .field-cell {
+    .card-grid-row>.field-cell {
         display: grid;
         grid-row: span 3;
         grid-template-rows: subgrid;
-        row-gap: 0;
     }
 
-    .card-grid-row > .field-cell > label,
-    .card-grid-row > .field-cell > .field-label {
+    .card-grid-row>.field-cell>label,
+    .card-grid-row>.field-cell>.field-label {
         align-self: end;
     }
 
-    .card-grid-row > .field-cell > input,
-    .card-grid-row > .field-cell > select,
-    .card-grid-row > .field-cell > .radio-options {
+    .card-grid-row>.field-cell>input,
+    .card-grid-row>.field-cell>select,
+    .card-grid-row>.field-cell>.radio-options,
+    .card-grid-row>.field-cell>.checkbox-pill,
+    .card-grid-row>.field-cell>.pto-input-stack {
         align-self: start;
     }
 }
 
-/* Breathing room between a row's error line and the next row's labels */
-.card-grid-row > .field-cell > .field-error {
+.card-grid-row>.field-cell>.field-error {
     margin-bottom: 0.45rem;
 }
 
-/* Keep the Net Pay slot reserved while hidden so revealing it
-   does not reflow the rest of the row */
-.card-grid-row > .netpay-cell[hidden] {
+/* Keep hidden relocation cell in subgrid flow on desktop/tablet so rows stay aligned */
+.card-grid-row>.netpay-cell[hidden],
+.card-grid-row>.reloc-cover-cell[hidden] {
     display: grid;
     visibility: hidden;
 }
 
-/* Net Pay: keep placeholder text readable (no clipping by the spinner) */
 .input-netpay {
     padding-right: 0.3rem;
-    min-width: 0;
 }
 
-/* Relocation Radio Pills (segmented toggle) */
+.checkbox-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 32px;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--border-main);
+    border-radius: 5px;
+    background-color: var(--surface-subtle);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.checkbox-pill input[type="checkbox"],
+.checkbox-inline input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--color-blue-accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.pto-input-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.checkbox-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+}
 
 .radio-options {
     display: grid;
@@ -434,11 +425,10 @@ select:focus {
     justify-content: center;
     border-radius: 999px;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+/* Visually hide native radio input while keeping it keyboard/AT accessible */
 .radio-pill input {
-    /* visually hidden but still focusable and announced */
     position: absolute;
     opacity: 0;
     width: 1px;
@@ -455,55 +445,42 @@ select:focus {
 }
 
 .radio-pill:hover {
-    background-color: rgba(64, 132, 192, 0.12);
+    background-color: rgba(43, 108, 176, 0.14);
 }
 
+/* Highlight active pill when its nested radio input is checked */
 .radio-pill:has(input:checked) {
     background-color: var(--pill-active-bg);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
-.radio-pill input:checked + span {
+.radio-pill input:checked+span {
     color: var(--pill-active-text);
     font-weight: 700;
 }
 
-.radio-pill:has(input:focus-visible) {
-    outline: 2px solid var(--color-blue-accent);
-    outline-offset: 2px;
+.section-intro {
+    margin-bottom: 0.75rem;
 }
 
-/* App Footer: matches the header, aligned to the same page width */
-
-.app-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    max-width: var(--page-max-width);
-    margin: 2rem auto 0;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-main);
-    font-size: 0.82rem;
-    color: var(--text-muted);
+.section-intro h2 {
+    margin-bottom: 0.2rem;
 }
 
-.app-footer p {
-    margin: 0;
+.section-helper {
+    font-size: 0.88rem;
+    color: var(--status-info-text);
+    line-height: 1.5;
+    background-color: var(--status-info-bg);
+    border: 1px solid var(--status-info-border);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.85rem;
 }
 
-.footer-name {
-    font-weight: 700;
-    color: var(--text-main);
-    margin-right: 0.3rem;
+.actions-helper {
+    margin: 0.25rem 0 0.75rem;
 }
-
-.footer-dot {
-    color: #ff7700;
-}
-
-/* Add Offer & Primary Actions */
 
 .addOfferContainer {
     display: flex;
@@ -512,17 +489,16 @@ select:focus {
 }
 
 #addOfferBtn {
-    background-color: transparent;
+    background-color: var(--surface-card);
     color: var(--color-blue-accent);
     border: 2px dashed var(--border-blue-frame);
     padding: 0.45rem 0.95rem;
     font-size: 0.85rem;
     border-radius: 6px;
-    cursor: pointer;
 }
 
 #addOfferBtn:hover {
-    background-color: rgba(0, 136, 255, 0.06);
+    background-color: var(--status-info-bg);
 }
 
 .actions {
@@ -541,27 +517,29 @@ button {
     font-weight: 600;
     border-radius: 6px;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    transition: transform 0.12s ease;
+}
+
+/* Darken button label text against brighter dark-mode accent fills */
+body.dark-mode button:not(#themeToggleBtn):not(#addOfferBtn):not(.deleteRowBtn):not(.removeOfferBtn) {
+    color: #111827;
 }
 
 button:hover {
     background-color: var(--blue-hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 button:active {
     transform: translateY(0);
 }
 
-/* #saveStatus as a status banner; data-tone is set by setSaveStatus() */
-
 #saveStatus {
     font-size: 0.86rem;
     font-weight: 600;
     line-height: 1.35;
     margin: 1.25rem 0 0.9rem;
-    /* clear space between the Save/Evaluate buttons and the banner */
     padding: 0.6rem 0.85rem;
     border-radius: 6px;
     border: 1px solid var(--status-info-border);
@@ -585,8 +563,6 @@ button:active {
     color: var(--status-error-text);
     border-color: var(--status-error-border);
 }
-
-/* Preferred Work Mode & Weight Sliders */
 
 .preferred-mode-row {
     display: flex;
@@ -612,7 +588,7 @@ button:active {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.75rem 1rem;
-    align-items: center;
+    align-items: start;
 }
 
 .weight-control {
@@ -639,32 +615,29 @@ button:active {
     font-weight: 700;
 }
 
+.field-hint {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
 .field-error {
     display: block;
-    color: #dc2626;
-    font-size: 0.74rem;
+    color: #b91c1c;
+    font-size: 0.75rem;
     line-height: 1.25;
     margin-top: 0.2rem;
     min-height: 0.95rem;
 }
 
+/* Highlight invalid inputs from browser pseudo-class or JS validation */
 input:user-invalid,
 select:user-invalid,
 input.field-invalid,
 select.field-invalid {
-    border-color: #dc2626;
+    border-color: #b91c1c;
     background-color: #fff5f5;
 }
-
-input:user-invalid:focus,
-select:user-invalid:focus,
-input.field-invalid:focus,
-select.field-invalid:focus {
-    border-color: #dc2626;
-    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.16);
-}
-
-/* Evaluation Report */
 
 .report-subtitle {
     font-size: 0.86rem;
@@ -691,7 +664,7 @@ select.field-invalid:focus {
 .report-card.winning-card {
     background-color: var(--surface-card-alt);
     border: 2px solid var(--border-orange-frame);
-    box-shadow: 0 4px 14px rgba(255, 119, 0, 0.15);
+    box-shadow: 0 4px 14px rgba(200, 90, 0, 0.14);
 }
 
 .card-badge-wrapper {
@@ -701,21 +674,21 @@ select.field-invalid:focus {
 }
 
 .winner-badge {
-    background-color: var(--color-orange-accent);
-    color: #ffffff;
+    background-color: #ff7700;
+    color: #141414;
     border: 1px solid var(--border-orange-frame);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    padding: 0.2rem 0.5rem;
+    padding: 0.2rem 0.55rem;
     border-radius: 4px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 
 .winner-badge.tied-badge {
-    background-color: var(--color-orange-accent);
-    color: #ffffff;
-    border-color: var(--border-orange-frame);
+    background-color: var(--status-info-bg);
+    color: var(--status-info-text);
+    border-color: var(--border-blue-frame);
 }
 
 .report-score-header {
@@ -734,13 +707,19 @@ select.field-invalid:focus {
     background-color: var(--color-blue-accent);
     color: #ffffff;
     font-size: 0.82rem;
-    padding: 0.18rem 0.45rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
     border-radius: 4px;
     white-space: nowrap;
 }
 
+body.dark-mode .score-badge {
+    color: #111827;
+}
+
 .winning-card .score-badge {
-    background-color: var(--color-orange-accent);
+    background-color: #ff7700;
+    color: #141414;
 }
 
 .report-metric-row {
@@ -756,8 +735,7 @@ select.field-invalid:focus {
     color: var(--text-muted);
 }
 
-/* Dark Mode Overrides */
-
+/* Dark-mode overrides for form controls, validation, badges, and buttons */
 body.dark-mode input[type="text"],
 body.dark-mode input[type="number"],
 body.dark-mode select {
@@ -767,20 +745,79 @@ body.dark-mode select {
 }
 
 body.dark-mode .field-error {
-    color: #fca5a5;
+    color: #fecaca;
 }
 
 body.dark-mode input:user-invalid,
 body.dark-mode select:user-invalid,
 body.dark-mode input.field-invalid,
 body.dark-mode select.field-invalid {
-    background-color: #3b2025;
+    background-color: #3a1b1d;
     color: var(--text-main);
     border-color: #f87171;
 }
 
-/* Responsive Breakpoints */
+body.dark-mode .offer-row {
+    border-left-color: var(--border-blue-frame);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
 
+body.dark-mode .radio-pill:hover {
+    background-color: rgba(102, 178, 255, 0.16);
+}
+
+body.dark-mode .radio-pill:has(input:checked) {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #preferenceCriteria,
+body.dark-mode #comparisonReport {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .removeOfferBtn,
+body.dark-mode .deleteRowBtn {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+}
+
+body.dark-mode .removeOfferBtn:hover,
+body.dark-mode .deleteRowBtn:hover {
+    background: rgba(248, 113, 113, 0.22);
+    border-color: #f87171;
+}
+
+/* Keyboard focus rings */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+.radio-pill:has(input:focus-visible),
+.checkbox-pill:has(input:focus-visible),
+.checkbox-inline:has(input:focus-visible) {
+    outline: 2px solid var(--color-blue-accent);
+    outline-offset: 2px;
+}
+
+/* Collapse transitions and animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    button:hover {
+        transform: none;
+    }
+}
+
+/* Tablet layout: 3-column offer grid and 2-column weight sliders */
 @media (max-width: 900px) {
     .offer-row-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -791,6 +828,7 @@ body.dark-mode select.field-invalid {
     }
 }
 
+/* Mobile layout: single-column stacking and full-width action buttons */
 @media (max-width: 768px) {
     body {
         padding: 0.85rem;
@@ -827,7 +865,9 @@ body.dark-mode select.field-invalid {
         grid-template-columns: 1fr;
     }
 
-    .card-grid-row > .netpay-cell[hidden] {
+    /* Collapse hidden relocation cells completely when stacked in single-column mobile view */
+    .card-grid-row>.netpay-cell[hidden],
+    .card-grid-row>.reloc-cover-cell[hidden] {
         display: none;
     }
 
@@ -838,59 +878,4 @@ body.dark-mode select.field-invalid {
     .actions button {
         width: 100%;
     }
-}
-
-/* Dark Mode Overrides: Brand Components
-   (radio pills, offer cards, #saveStatus banner, helper text) */
-
-body.dark-mode {
-    --pill-track: #222222;
-    --pill-text: #d6d6d6;
-    --pill-active-bg: #ff7700;
-    --pill-active-text: #222222;
-
-    --status-info-bg: #1f2e3d;
-    --status-info-text: #9cc8f0;
-    --status-info-border: #4084c0;
-    --status-success-bg: #17301f;
-    --status-success-text: #8fdca8;
-    --status-success-border: #34a853;
-    --status-error-bg: #3b1e1e;
-    --status-error-text: #ffa8a3;
-    --status-error-border: #f87171;
-}
-
-body.dark-mode .offer-row {
-    border-left-color: #4084c0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-body.dark-mode .radio-pill:hover {
-    background-color: rgba(95, 168, 255, 0.14);
-}
-
-body.dark-mode .radio-pill:has(input:checked) {
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-
-body.dark-mode .brand-logo-light {
-    display: none;
-}
-
-body.dark-mode .brand-logo-dark {
-    display: block;
-}
-
-body.dark-mode #themeToggleBtn {
-    background-color: var(--surface-card);
-}
-
-body.dark-mode #preferenceCriteria,
-body.dark-mode #comparisonReport {
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
-}
-
-body.dark-mode .removeOfferBtn,
-body.dark-mode .deleteRowBtn {
-    color: #ff8a80;
 }
