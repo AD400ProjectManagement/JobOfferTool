@@ -58,7 +58,7 @@ function formatSalaryCurrency(amount, { allowNonPositive = false } = {}) {
         return "Not provided";
     }
 
-    if (!allowNonPositive && number <= 0) {
+    if (!allowNonPositive && number < 1) {
         return "Not provided";
     }
 
@@ -89,7 +89,7 @@ function formatRelocationDisplay(relocation, relocationCovered) {
     }
 
     return relocationCovered
-        ? "Yes (Company pays relocation)"
+        ? "Yes (Covered)"
         : "Yes (Not company-covered)";
 }
 
@@ -324,15 +324,15 @@ function getOfferFromCard(card) {
     };
 }
 
-// Collect all non-empty offer rows currently in the form
+// Collect all active offer rows currently in the form
 function getCurrentFormOffers() {
     const cards = document.querySelectorAll(
         ".offersContainer .offerCard"
     );
 
     return Array.from(cards)
-        .map(getOfferFromCard)
-        .filter(offer => offer.companyName.trim() !== "");
+        .filter(card => hasAnyOfferInput(card))
+        .map(getOfferFromCard);
 }
 
 // Form Validation
@@ -388,7 +388,7 @@ function validateRequiredField(field) {
     return true;
 }
 
-// Validate required fields across all offer cards that have a company name
+// Validate required fields across all offer cards that have any user input
 function validateFilledOffers() {
     const cards = document.querySelectorAll(
         ".offersContainer .offerCard"
@@ -398,9 +398,7 @@ function validateFilledOffers() {
     let hasOffer = false;
 
     cards.forEach(card => {
-        const offer = getOfferFromCard(card);
-
-        if (!offer.companyName) {
+        if (!hasAnyOfferInput(card)) {
             return;
         }
 
@@ -731,7 +729,7 @@ function syncOfferRowBadges() {
         const num = Number(offer.salary);
         return {
             card,
-            salary: Number.isFinite(num) && num > 0 ? num : 0
+            salary: Number.isFinite(num) && num >= 1 ? num : 0
         };
     });
 
@@ -753,7 +751,7 @@ function syncOfferRowBadges() {
 
         if (highestBadge) {
             highestBadge.style.display =
-                maxSalary > 0 && salary === maxSalary
+                maxSalary >= 1 && salary === maxSalary
                     ? "inline-block"
                     : "none";
         }
@@ -895,14 +893,14 @@ function runOfferEvaluation({ shouldScroll = false } = {}) {
 
     const parsed = offers.map(offer => {
         const rawSalary = Number(offer.salary);
-        const baseSalary = Number.isFinite(rawSalary) && rawSalary > 0 ? rawSalary : 0;
+        const baseSalary = Number.isFinite(rawSalary) && rawSalary >= 1 ? rawSalary : 1;
 
-        // Keep annual base salary intact; apply a modest adjustment when relocation is required
+        // Keep annual base salary >= $1; adjusted pay can drop negative only when relocation is required and not company-covered
         let effectivePay = baseSalary;
         if (offer.relocation === "Yes") {
             effectivePay = offer.relocationCovered
                 ? baseSalary + RELOCATION_COVERAGE_ADJUSTMENT
-                : Math.max(0, baseSalary - RELOCATION_COVERAGE_ADJUSTMENT);
+                : baseSalary - RELOCATION_COVERAGE_ADJUSTMENT;
         }
 
         const unlimitedPto = Boolean(offer.unlimitedPto);
@@ -1004,7 +1002,7 @@ function renderEvaluationReport(offers, shouldScroll = false) {
             ${offers.map(offer => {
                 const isTop = offer.calculatedScore === highestScore;
                 const badgeText = isTie
-                    ? "⭐ Tied — Both Strong Options ⭐"
+                    ? "⭐ Tied For Top Candidate ⭐"
                     : "⭐ Top Recommendation ⭐";
                 const ariaLabel = isTie
                     ? 'aria-label="Tied top job offer"'
@@ -1250,14 +1248,9 @@ document.addEventListener("DOMContentLoaded", () => {
         form.addEventListener("submit", event => {
             event.preventDefault();
 
-            const currentOffers = getCurrentFormOffers();
-
-            if (
-                currentOffers.length > 0 &&
-                !validateFilledOffers()
-            ) {
+            if (!validateFilledOffers()) {
                 if (saveStatus) {
-                    setSaveStatus("Please fix the highlighted fields before evaluating.", "error");
+                    setSaveStatus("Please enter an offer and fix the highlighted fields before evaluating.", "error");
                 }
 
                 return;
